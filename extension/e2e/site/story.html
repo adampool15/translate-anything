@@ -1,0 +1,19 @@
+<!doctype html>
+<!-- Mimics a Twine game: the whole script sits hidden, only one passage is shown. -->
+<tw-storydata style="display: none"></tw-storydata>
+<div id="passage"><p>You wake up in a small room</p><button>Look around</button></div>
+<div id="journal" style="display: none"><p>Your secret journal</p></div>
+<script>
+  const store = document.querySelector("tw-storydata");
+  for (let i = 0; i < 300; i++) {
+    const passage = document.createElement("tw-passagedata");
+    passage.textContent = `Hidden chapter ${i} <<set $gold to ${i}>>`;
+    store.append(passage);
+  }
+  document.querySelector("button").onclick = () => {
+    document.querySelector("#journal").style.display = "block";
+    const next = document.createElement("p");
+    next.textContent = "A key lies under the bed";
+    document.querySelector("#passage").append(next);
+  };
+</script>

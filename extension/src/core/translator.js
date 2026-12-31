@@ -1,4 +1,4 @@
-import { makeBatches } from "./batch.js";
+import { makeBatches, splitLong } from "./batch.js";
 
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -23,6 +23,10 @@ export function createTranslator({
   }
 
   async function translateBatch(batch) {
+    if (batch[0].length > maxChars) {
+      const pieces = await Promise.all(splitLong(batch[0], maxChars).map(call));
+      return [pieces.join(" ")];
+    }
     const lines = (await call(batch.join("\n"))).split("\n");
     if (lines.length === batch.length) return lines;
     return Promise.all(batch.map(call));

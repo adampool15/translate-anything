@@ -54,3 +54,10 @@ test("spaces out requests", async () => {
   await translate(["a", "b", "c"]);
   assert.deepEqual(waits, [100, 200]);
 });
+
+test("a long text is translated in pieces and rejoined", async () => {
+  const { calls, engine } = upper();
+  const translate = createTranslator({ engine, maxChars: 10, intervalMs: 0 });
+  assert.deepEqual(await translate(["ab cd. ef gh."]), ["AB CD. EF GH."]);
+  assert.ok(calls.every((call) => call.length <= 10));
+});

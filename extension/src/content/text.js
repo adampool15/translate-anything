@@ -15,6 +15,8 @@
     // Some games mark the whole document as not translatable; the user asked anyway.
     const skipped = parent.closest(SKIP);
     if (skipped && !skipped.matches("html, body")) return false;
+    // Games keep their whole script hidden in the page: translate only what is shown.
+    if (!parent.checkVisibility({ visibilityProperty: true })) return false;
     return HAS_WORD.test(node.nodeValue);
   };
 

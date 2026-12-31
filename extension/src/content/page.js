@@ -9,7 +9,12 @@
     let timer = null;
 
     const watch = (root) =>
-      observer.observe(root, { subtree: true, childList: true, characterData: true });
+      observer.observe(root, {
+        subtree: true,
+        childList: true,
+        characterData: true,
+        attributeFilter: ["class", "style", "hidden", "open"], // hidden text being shown
+      });
 
     const isOwnOutput = (node) => originals.get(node)?.shown === node.nodeValue;
 
@@ -46,8 +51,8 @@
         if (observer) return;
         observer = new MutationObserver((changes) => {
           for (const change of changes) {
-            if (change.type === "characterData") collect(change.target);
-            else change.addedNodes.forEach(collect);
+            if (change.type === "childList") change.addedNodes.forEach(collect);
+            else collect(change.target);
           }
         });
         watch(doc.body);
