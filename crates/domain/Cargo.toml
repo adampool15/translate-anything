@@ -1,5 +1,5 @@
 [package]
-name = "nomas-domain"
+name = "ta-domain"
 version.workspace = true
 edition.workspace = true
 license.workspace = true

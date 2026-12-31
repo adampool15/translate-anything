@@ -1,12 +1,12 @@
 [package]
-name = "nomas-application"
+name = "ta-application"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
 
 [dependencies]
 lru.workspace = true
-nomas-domain = { path = "../domain" }
+ta-domain = { path = "../domain" }
 thiserror.workspace = true
 tokio.workspace = true
 

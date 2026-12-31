@@ -1,0 +1,8 @@
+Translate Anything
+Licensed under GPL-3.0-or-later.
+
+The release package of the extension includes:
+- Tesseract.js and tesseract.js-core, Apache License 2.0, https://github.com/naptha/tesseract.js
+- Language data from the @tesseract.js-data npm packages (Tesseract tessdata)
+
+No source code from the reviewed translator projects has been copied.

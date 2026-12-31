@@ -1,0 +1,11 @@
+<!doctype html>
+<img id="sign" src="sign.png" width="520" height="160" alt="" />
+<canvas width="520" height="160"></canvas>
+<script>
+  const paint = document.querySelector("canvas").getContext("2d");
+  paint.fillStyle = "#fff";
+  paint.fillRect(0, 0, 520, 160);
+  paint.fillStyle = "#000";
+  paint.font = "bold 34px sans-serif";
+  paint.fillText("Open the treasure chest", 30, 90);
+</script>

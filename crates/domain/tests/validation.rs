@@ -1,4 +1,4 @@
-use nomas_domain::{DomainError, Language, MAX_TEXT_CHARS, SourceLanguage, TranslationRequest};
+use ta_domain::{DomainError, Language, MAX_TEXT_CHARS, SourceLanguage, TranslationRequest};
 
 fn es() -> Language {
     Language::parse("es").unwrap()

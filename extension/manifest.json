@@ -1,16 +1,32 @@
 {
   "manifest_version": 3,
-  "name": "Nomás: traducir sin salir de la página",
-  "version": "0.1.0",
-  "description": "Traduce al español el texto de la página y de los juegos incrustados.",
-  "permissions": ["storage", "activeTab"],
-  "host_permissions": ["https://translate.googleapis.com/*"],
-  "background": { "service_worker": "src/background.js", "type": "module" },
+  "name": "Translate Anything",
+  "version": "0.2.0",
+  "description": "Traduce páginas, juegos, selecciones e imágenes sin salir de donde estás.",
+  "permissions": ["storage", "activeTab", "scripting", "contextMenus", "offscreen"],
+  "host_permissions": ["<all_urls>"],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  },
+  "background": { "service_worker": "src/background/index.js", "type": "module" },
   "action": { "default_popup": "src/popup/popup.html" },
+  "commands": {
+    "translate-screen": {
+      "suggested_key": { "default": "Alt+Shift+T" },
+      "description": "Traducir lo que se ve"
+    }
+  },
   "content_scripts": [
     {
       "matches": ["<all_urls>"],
-      "js": ["src/content/text.js", "src/content/page.js", "src/content/main.js"],
+      "js": [
+        "src/content/text.js",
+        "src/content/page.js",
+        "src/content/layer.js",
+        "src/content/bubble.js",
+        "src/content/overlay.js",
+        "src/content/main.js"
+      ],
       "all_frames": true,
       "match_about_blank": true,
       "match_origin_as_fallback": true,

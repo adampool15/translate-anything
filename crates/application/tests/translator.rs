@@ -3,8 +3,8 @@ mod support;
 use std::sync::Arc;
 use std::time::Duration;
 
-use nomas_application::{EngineSlot, Policy, TokenBucket, TranslateError, Translator};
-use nomas_domain::{Language, Locality, SourceLanguage, TranslationRequest};
+use ta_application::{EngineSlot, Policy, TokenBucket, TranslateError, Translator};
+use ta_domain::{Language, Locality, SourceLanguage, TranslationRequest};
 use support::{FakeClock, FakeEngine, request};
 
 fn slot(engine: &Arc<FakeEngine>, capacity: u32) -> EngineSlot {

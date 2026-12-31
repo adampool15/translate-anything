@@ -1,30 +1,33 @@
 // Finds the visible text that is safe to send for translation.
-globalThis.Nomas ??= {};
+{
+  const TA = (globalThis.TA ??= {});
 
-// Fields, editors and code may hold private or literal content.
-const SKIP =
-  "script, style, noscript, textarea, input, code, pre, kbd, samp, [translate=no], .notranslate";
+  // Fields, editors and code may hold private or literal content.
+  const SKIP =
+    "script, style, noscript, textarea, input, code, pre, kbd, samp, [translate=no], .notranslate";
+  const HAS_WORD = /\p{L}{2}|[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u;
 
-Nomas.normalize = (text) => text.replace(/\s+/g, " ").trim();
+  TA.normalize = (text) => text.replace(/\s+/g, " ").trim();
 
-Nomas.isTranslatable = (node) => {
-  const parent = node.parentElement;
-  if (!parent || parent.isContentEditable) return false;
-  // Some games mark the whole document as not translatable; the user asked anyway.
-  const skipped = parent.closest(SKIP);
-  if (skipped && !skipped.matches("html, body")) return false;
-  return /\p{L}{2}/u.test(node.nodeValue);
-};
+  TA.isTranslatable = (node) => {
+    const parent = node.parentElement;
+    if (!parent || parent.isContentEditable) return false;
+    // Some games mark the whole document as not translatable; the user asked anyway.
+    const skipped = parent.closest(SKIP);
+    if (skipped && !skipped.matches("html, body")) return false;
+    return HAS_WORD.test(node.nodeValue);
+  };
 
-/** Calls `visit` on every root (document and open shadow roots) and text node below it. */
-Nomas.walk = (root, onText, onShadow) => {
-  if (root.nodeType === Node.TEXT_NODE) {
-    if (Nomas.isTranslatable(root)) onText(root);
-    return;
-  }
-  if (root.shadowRoot) {
-    onShadow(root.shadowRoot);
-    Nomas.walk(root.shadowRoot, onText, onShadow);
-  }
-  for (const child of root.childNodes) Nomas.walk(child, onText, onShadow);
-};
+  /** Calls `onText` on every text node, entering open shadow roots. */
+  TA.walk = (root, onText, onShadow) => {
+    if (root.nodeType === Node.TEXT_NODE) {
+      if (TA.isTranslatable(root)) onText(root);
+      return;
+    }
+    if (root.shadowRoot && !root.dataset.translateAnything) {
+      onShadow(root.shadowRoot);
+      TA.walk(root.shadowRoot, onText, onShadow);
+    }
+    for (const child of root.childNodes) TA.walk(child, onText, onShadow);
+  };
+}

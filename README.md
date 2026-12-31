@@ -1,32 +1,37 @@
-# Nomás
+# Translate Anything
 
-Traduce donde estás, sin salir de la página. Código abierto, GPL-3.0-or-later.
+Traduce cualquier cosa donde estás, sin salir de la página. Código abierto, GPL-3.0-or-later.
 
-**Estado:** en desarrollo temprano. Hay una primera extensión que traduce texto; no hay aplicación de Windows todavía.
+**Estado: versión temprana.** La extensión funciona en pruebas automáticas con un motor simulado.
+La aplicación de Windows todavía no existe.
 
-| Paso | Estado |
-|---|---|
-| Núcleo: dominio, caché, límite de tasa, idempotencia, política local | Hecho |
-| Motores de traducción | Pendiente |
-| Aplicación de Windows | Pendiente |
-| Extensión: texto de la página y de juegos incrustados | Primera versión |
-| Extensión: texto dentro de imágenes | Pendiente |
-| OCR, modo sin internet, MCP, instalador | Pendiente |
+## Qué hace la extensión
+- Traduce la página y los juegos incrustados en marcos de otros dominios.
+- Traduce una selección (clic derecho) y la lee en voz alta.
+- Lee texto dentro de imágenes (clic derecho) o de lo que se ve (`Alt+Shift+T`), en tu equipo.
+- Destino: español, inglés, portugués, chino, japonés, coreano, ruso, francés, alemán, italiano.
+- Texto en imágenes: inglés, japonés, chino, coreano, ruso, portugués.
 
-## Instalar la extensión (Brave o Chrome)
+## Instalar (Brave, Chrome o Edge)
+1. Descarga `translate-anything-extension.zip` desde
+   [Releases](https://github.com/adampool15/translate-anything/releases/latest) y descomprímelo.
+2. Abre `brave://extensions` o `chrome://extensions` y activa **Modo de desarrollador**.
+3. Pulsa **Cargar descomprimida** y elige la carpeta descomprimida.
+4. Pulsa el icono y marca **Traducir esta pestaña**. Si algo falla, el mismo cuadro muestra el error.
 
-1. Abre `brave://extensions` o `chrome://extensions` y activa **Modo de desarrollador**.
-2. Pulsa **Cargar descomprimida** y elige la carpeta `extension`.
-3. Recarga la página, pulsa el icono de Nomás y marca **Traducir esta pestaña**
-   o **Siempre en español en este sitio**.
+## Privacidad
+El texto a traducir se envía a Google Translate (punto no oficial) o a MyMemory. Las imágenes se
+leen en tu equipo; solo sale el texto reconocido. No la actives en páginas con datos sensibles.
 
-El texto visible se envía a un servicio gratuito y no oficial de Google Translate. Puede fallar
-o limitar las peticiones. No lo actives en páginas con datos sensibles.
-
-Diseño completo en `docs/superpowers/specs/`.
+## Limitaciones
+- El OCR falla con letras decorativas, texto pequeño o sobre fondos recargados.
+- La traducción de imágenes no sigue el desplazamiento: se repite al moverse.
+- Una frase partida por negritas o enlaces se traduce por trozos.
 
 ## Desarrollo
-
     cargo test --workspace
     ./scripts/check-file-length.sh
-    cd extension && npm test && python3 e2e/run.py
+    cd extension && npm ci && npm run vendor && npm test
+    python3 e2e/test_text.py && python3 e2e/test_images.py
+
+[Plan](docs/PLAN.md) · [Recursos libres](docs/RECURSOS.md) · [Avisos](NOTICE)

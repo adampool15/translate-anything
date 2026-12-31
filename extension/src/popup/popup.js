@@ -1,20 +1,55 @@
+import { OCR_SOURCES, TARGETS } from "../core/languages.js";
+
 const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
-const active = document.querySelector("#active");
-const always = document.querySelector("#always");
-const send = async (message) => (await chrome.runtime.sendMessage({ ...message, tab })).value;
+const $ = (id) => document.querySelector(`#${id}`);
+
+function fail(message) {
+  $("status").textContent = message;
+  $("status").classList.add("error");
+}
+
+async function send(message) {
+  const response = await chrome.runtime.sendMessage({ ...message, tab });
+  if (!response?.ok) throw new Error(response?.error ?? "sin respuesta");
+  return response.value;
+}
 
 async function refresh() {
   const state = await send({ type: "state" });
-  active.checked = state.active;
-  always.checked = state.always;
+  for (const id of ["active", "always"]) $(id).checked = state[id];
+  for (const id of ["target", "ocrSource"]) $(id).value = state[id];
+  $("status").classList.toggle("error", Boolean(state.error));
+  $("status").textContent = state.error
+    ? `Error: ${state.error}`
+    : `Textos traducidos: ${state.count}`;
 }
 
-active.addEventListener("change", async () => {
-  await send({ type: "setActive", value: active.checked });
-});
-always.addEventListener("change", async () => {
-  await send({ type: "setAlways", value: always.checked });
-  await refresh();
-});
+const run = (action) => action().catch((error) => fail(`Error: ${error.message}`));
 
-await refresh();
+for (const [id, options] of [["target", TARGETS], ["ocrSource", OCR_SOURCES]]) {
+  $(id).append(...Object.entries(options).map(([value, label]) => new Option(label, value)));
+  $(id).addEventListener("change", () =>
+    run(() => send({ type: "setLanguage", name: id, value: $(id).value })),
+  );
+}
+for (const [id, type] of [["active", "setActive"], ["always", "setAlways"]]) {
+  $(id).addEventListener("change", () =>
+    run(async () => {
+      await send({ type, value: $(id).checked });
+      await refresh();
+    }),
+  );
+}
+$("screen").addEventListener("click", () =>
+  run(async () => {
+    await send({ type: "translateScreen" });
+    window.close();
+  }),
+);
+
+if (/^https?:|^file:/.test(tab.url ?? "")) {
+  run(refresh);
+  setInterval(() => run(refresh), 1000);
+} else {
+  fail("El navegador no permite traducir esta página interna.");
+}

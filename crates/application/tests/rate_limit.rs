@@ -3,7 +3,7 @@ mod support;
 use std::sync::Arc;
 use std::time::Duration;
 
-use nomas_application::TokenBucket;
+use ta_application::TokenBucket;
 use support::FakeClock;
 
 #[test]

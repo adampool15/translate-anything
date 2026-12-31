@@ -1,6 +1,6 @@
-# Nomás
+# Translate Anything
 
-Especificación: `docs/superpowers/specs/2026-12-31-nomas-design.md`. Ante un conflicto, manda ella.
+Especificación: `docs/superpowers/specs/2026-12-31-translate-anything-design.md`. Ante un conflicto, manda ella.
 
 ## Comandos
 - `cargo test --workspace`
@@ -21,4 +21,4 @@ Especificación: `docs/superpowers/specs/2026-12-31-nomas-design.md`. Ante un co
 ## Metodología ODD
 - Cambio pequeño y claro: hacerlo y verificarlo.
 - Cambio grande: crear antes `odd/tasks/<funcion>.md` y cerrarlo con evidencia.
-- Extensión: `cd extension && npm test && python3 e2e/run.py`
+- Extensión: `cd extension && npm test && python3 e2e/test_text.py && python3 e2e/test_images.py`
