@@ -1,7 +1,8 @@
 name: release
+# Publishes a release when the manifest version has none yet.
 on:
   push:
-    tags: ["v*"]
+    branches: [main]
 permissions:
   contents: write
 jobs:
@@ -15,6 +16,10 @@ jobs:
           cp ../LICENSE ../NOTICE .
           zip -qr ../translate-anything-extension.zip manifest.json src vendor LICENSE NOTICE
         working-directory: extension
-      - run: gh release create "$GITHUB_REF_NAME" translate-anything-extension.zip --generate-notes
+      - run: |
+          tag="v$(jq -r .version extension/manifest.json)"
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            gh release create "$tag" translate-anything-extension.zip --target "$GITHUB_SHA" --generate-notes
+          fi
         env:
           GH_TOKEN: ${{ github.token }}
