@@ -73,8 +73,14 @@ MCP deja que un agente use la app. No permite que la app use la suscripción del
 - CI: clippy sin avisos, `cargo audit`, límite de líneas, pruebas en Windows.
 
 ## 11. Metodología
-SDD: esta especificación manda. DDD: el dominio define los términos. TDD: prueba que
-falla, código mínimo, commit. SOLID vía puertos pequeños e inyección de dependencias.
+ODD (Organic Driven Development): el proceso se ajusta al tamaño del cambio. Lo pequeño se hace
+sin ceremonia; lo grande lleva un documento por función en `odd/tasks/` con alcance, tareas,
+evidencia y pendientes. SDD: esta especificación manda. TDD: prueba que falla, código mínimo,
+commit. SOLID mediante puertos pequeños e inyección de dependencias.
+
+**Cambio del 2026-12-31:** la extensión de texto se adelanta al paso 2 porque resuelve el problema
+principal. Se escribió desde cero y pequeña, sin recortar Translate It; de los proyectos revisados
+no se copió código.
 
 ## 12. Orden de construcción
 1. Núcleo: dominio y caso de uso de traducción.

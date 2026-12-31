@@ -17,3 +17,8 @@ Especificación: `docs/superpowers/specs/2026-12-31-nomas-design.md`. Ante un co
 - Nunca registrar el texto del usuario ni guardar secretos en archivos.
 - Código en inglés; documentación y textos de interfaz en español.
 - El código tomado de otros proyectos conserva su aviso de licencia y se anota en `NOTICE`.
+
+## Metodología ODD
+- Cambio pequeño y claro: hacerlo y verificarlo.
+- Cambio grande: crear antes `odd/tasks/<funcion>.md` y cerrarlo con evidencia.
+- Extensión: `cd extension && npm test && python3 e2e/run.py`

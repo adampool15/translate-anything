@@ -19,5 +19,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: ./scripts/check-file-length.sh
+      - run: npm test
+        working-directory: extension
       - run: cargo install cargo-audit --locked
       - run: cargo audit

@@ -1,0 +1,8 @@
+<!doctype html>
+<title>Portal de prueba</title>
+<h1>Play the game below</h1>
+<input value="My secret note" />
+<iframe width="600" height="300"></iframe>
+<script>
+  document.querySelector("iframe").src = `http://localhost:${location.port}/game.html`;
+</script>

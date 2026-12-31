@@ -1,0 +1,10 @@
+<!doctype html>
+<html translate="no">
+<div id="screen"><p>Choose your <b>character</b></p><button>Start game</button></div>
+<div id="host"></div>
+<script>
+  document.querySelector("#host").attachShadow({ mode: "open" }).innerHTML = "<p>Your inventory</p>";
+  document.querySelector("button").onclick = () => {
+    document.querySelector("#screen p").textContent = "A new chapter begins";
+  };
+</script>
