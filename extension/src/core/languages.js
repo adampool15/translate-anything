@@ -12,6 +12,11 @@ export const TARGETS = {
   it: "Italiano",
 };
 
+export const ENGINES = {
+  auto: "Automático",
+  local: "Solo en mi equipo",
+};
+
 export const OCR_SOURCES = {
   eng: "Inglés",
   jpn: "Japonés",

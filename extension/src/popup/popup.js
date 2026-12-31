@@ -1,4 +1,4 @@
-import { OCR_SOURCES, TARGETS } from "../core/languages.js";
+import { ENGINES, OCR_SOURCES, TARGETS } from "../core/languages.js";
 
 const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
 const $ = (id) => document.querySelector(`#${id}`);
@@ -17,16 +17,19 @@ async function send(message) {
 async function refresh() {
   const state = await send({ type: "state" });
   for (const id of ["active", "always"]) $(id).checked = state[id];
-  for (const id of ["target", "ocrSource"]) $(id).value = state[id];
+  for (const id of ["target", "ocrSource", "engine"]) $(id).value = state[id];
   $("status").classList.toggle("error", Boolean(state.error));
-  $("status").textContent = state.error
-    ? `Error: ${state.error}`
-    : `Textos traducidos: ${state.count}`;
+  const { model } = await chrome.storage.session.get("model");
+  $("status").textContent = model
+    ? `Descargando el modelo local: ${model} %`
+    : state.error
+      ? `Error: ${state.error}`
+      : `Textos traducidos: ${state.count}`;
 }
 
 const run = (action) => action().catch((error) => fail(`Error: ${error.message}`));
 
-for (const [id, options] of [["target", TARGETS], ["ocrSource", OCR_SOURCES]]) {
+for (const [id, options] of [["target", TARGETS], ["ocrSource", OCR_SOURCES], ["engine", ENGINES]]) {
   $(id).append(...Object.entries(options).map(([value, label]) => new Option(label, value)));
   $(id).addEventListener("change", () =>
     run(() => send({ type: "setLanguage", name: id, value: $(id).value })),

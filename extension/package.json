@@ -9,6 +9,7 @@
     "vendor": "node scripts/vendor.mjs"
   },
   "dependencies": {
+    "@huggingface/transformers": "^4.4.0",
     "@tesseract.js-data/chi_sim": "^1.0.0",
     "@tesseract.js-data/eng": "^1.0.0",
     "@tesseract.js-data/jpn": "^1.0.0",

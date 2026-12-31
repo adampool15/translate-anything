@@ -16,6 +16,20 @@ export function withFallback(engines) {
   };
 }
 
+/** Once a service answers 429, insisting only makes the block longer. */
+export function withCooldown(engine, { ms = 10 * 60_000, clock = Date.now } = {}) {
+  let resumeAt = 0;
+  return async (text, target) => {
+    if (clock() < resumeAt) throw new Error("paused after a 429");
+    try {
+      return await engine(text, target);
+    } catch (error) {
+      if (error.message.includes("429")) resumeAt = clock() + ms;
+      throw error;
+    }
+  };
+}
+
 function httpEngine(name, build, parse) {
   return async (text, target) => {
     const options = { credentials: "omit", signal: AbortSignal.timeout(10000) };
@@ -26,6 +40,6 @@ function httpEngine(name, build, parse) {
 }
 
 export const onlineEngine = withFallback([
-  httpEngine("Google", buildUrl, parseResponse),
-  httpEngine("MyMemory", buildMyMemoryUrl, parseMyMemory),
+  withCooldown(httpEngine("Google", buildUrl, parseResponse)),
+  withCooldown(httpEngine("MyMemory", buildMyMemoryUrl, parseMyMemory)),
 ]);

@@ -1,4 +1,4 @@
-const DEFAULTS = { sites: [], target: "es", ocrSource: "eng" };
+const DEFAULTS = { sites: [], target: "es", ocrSource: "eng", engine: "auto" };
 
 export const siteOf = (tab) => new URL(tab.url).hostname;
 

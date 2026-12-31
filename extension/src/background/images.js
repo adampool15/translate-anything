@@ -1,3 +1,4 @@
+import { askOffscreen } from "./offscreen.js";
 import { readSettings } from "./settings.js";
 import { addStatus, translateForTab } from "./status.js";
 import { ensureInjected } from "./tabs.js";
@@ -15,7 +16,6 @@ async function toDataUrl(url) {
   return `data:${response.headers.get("content-type")};base64,${btoa(binary)}`;
 }
 
-let creating = null;
 
 // Our own boxes must not be read again as part of the page.
 async function captureScreen(tab) {
@@ -24,25 +24,9 @@ async function captureScreen(tab) {
   return chrome.tabs.captureVisibleTab(tab.windowId);
 }
 
-async function ensureOffscreen() {
-  if (await chrome.offscreen.hasDocument()) return;
-  creating ??= chrome.offscreen
-    .createDocument({
-      url: "src/offscreen/offscreen.html",
-      reasons: ["WORKERS"],
-      justification: "Read text inside images on this device",
-    })
-    .finally(() => (creating = null));
-  await creating;
-}
-
 async function readText(image) {
-  await ensureOffscreen();
   const { ocrSource } = await readSettings();
-  const message = { type: "offscreen:ocr", image, language: ocrSource };
-  const response = await chrome.runtime.sendMessage(message);
-  if (!response?.ok) throw new Error(response?.error ?? "OCR did not answer");
-  return response.value;
+  return askOffscreen({ type: "offscreen:ocr", image, language: ocrSource });
 }
 
 /** `src` empty means the visible part of the tab, which covers canvas games. */

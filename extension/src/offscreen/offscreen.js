@@ -1,6 +1,7 @@
-// OCR runs here, on this device: images are never uploaded.
+// OCR and the local model run here: images are never uploaded.
 import Tesseract from "../../vendor/tesseract.esm.min.js";
 import { readableParagraphs } from "../core/ocr-blocks.js";
+import { translateLocally } from "./local-model.js";
 
 const url = (path) => chrome.runtime.getURL(`vendor/${path}`);
 const workers = new Map();
@@ -26,9 +27,15 @@ async function read(image, language) {
   return { width: bitmap.width, paragraphs: readableParagraphs(data.blocks, language) };
 }
 
+const handlers = {
+  "offscreen:ocr": ({ image, language }) => read(image, language),
+  "offscreen:translate": ({ text }) => translateLocally(text),
+};
+
 chrome.runtime.onMessage.addListener((message, _, reply) => {
-  if (message.type !== "offscreen:ocr") return false;
-  read(message.image, message.language).then(
+  const handler = handlers[message.type];
+  if (!handler) return false;
+  handler(message).then(
     (value) => reply({ ok: true, value }),
     (error) => reply({ ok: false, error: String(error.message ?? error) }),
   );

@@ -21,4 +21,5 @@ Especificación: `docs/superpowers/specs/2026-12-31-translate-anything-design.md
 ## Metodología ODD
 - Cambio pequeño y claro: hacerlo y verificarlo.
 - Cambio grande: crear antes `odd/tasks/<funcion>.md` y cerrarlo con evidencia.
-- Extensión: `cd extension && npm test && python3 e2e/test_text.py && python3 e2e/test_images.py`
+- Extensión: `cd extension && npm test && python3 e2e/test_text.py && python3 e2e/test_images.py && python3 e2e/test_story.py`
+- Motor local (descarga real de unos 110 MB): `python3 e2e/test_local_model.py`

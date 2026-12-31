@@ -1,4 +1,4 @@
-import { OCR_SOURCES, TARGETS } from "../core/languages.js";
+import { ENGINES, OCR_SOURCES, TARGETS } from "../core/languages.js";
 import { translateImage } from "./images.js";
 import { translateSelection } from "./selection.js";
 import { readSettings, siteOf, writeSettings } from "./settings.js";
@@ -6,11 +6,12 @@ import { readStatus, translateForTab } from "./status.js";
 import { ensureInjected, isActive, setActive, setAlways } from "./tabs.js";
 import { translateTexts } from "./translate.js";
 
-const LANGUAGE_SETTINGS = { target: TARGETS, ocrSource: OCR_SOURCES };
+const LANGUAGE_SETTINGS = { target: TARGETS, ocrSource: OCR_SOURCES, engine: ENGINES };
 // Content scripts live inside web pages, so they only get to ask for translations.
 const FOR_PAGES = new Set(["translate", "isActive"]);
 
 const handlers = {
+  modelProgress: ({ percent }) => chrome.storage.session.set({ model: percent }),
   translate: ({ texts }, sender) => translateForTab(sender.tab.id, texts, translateTexts),
   isActive: (_, sender) => isActive(sender.tab),
   state: async ({ tab }) => {

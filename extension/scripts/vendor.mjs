@@ -14,6 +14,15 @@ for (const variant of ["", "-simd", "-relaxedsimd"]) {
   const file = `tesseract-core${variant}-lstm.wasm.js`;
   await cp(at(`node_modules/tesseract.js-core/${file}`), at(`vendor/core/${file}`));
 }
+await mkdir(at("vendor/ort"), { recursive: true });
+await cp(
+  at("node_modules/@huggingface/transformers/dist/transformers.min.js"),
+  at("vendor/transformers.min.js"),
+);
+for (const extension of ["mjs", "wasm"]) {
+  const file = `ort-wasm-simd-threaded.asyncify.${extension}`;
+  await cp(at(`node_modules/onnxruntime-web/dist/${file}`), at(`vendor/ort/${file}`));
+}
 for (const language of Object.keys(OCR_SOURCES)) {
   const file = `${language}.traineddata.gz`;
   const source = at(`node_modules/@tesseract.js-data/${language}/4.0.0_best_int/${file}`);

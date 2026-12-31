@@ -6,3 +6,11 @@ The release package of the extension includes:
 - Language data from the @tesseract.js-data npm packages (Tesseract tessdata)
 
 No source code from the reviewed translator projects has been copied.
+
+The extension package also includes:
+- Transformers.js, Apache License 2.0, https://github.com/huggingface/transformers.js
+- ONNX Runtime Web, MIT License, https://github.com/microsoft/onnxruntime
+
+Downloaded on first use of the local engine, not included in the package:
+- opus-mt-en-es by Helsinki-NLP, Apache License 2.0, ONNX weights from
+  https://huggingface.co/Xenova/opus-mt-en-es
