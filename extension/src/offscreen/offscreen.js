@@ -1,7 +1,7 @@
 // OCR and the local model run here: images are never uploaded.
 import Tesseract from "../../vendor/tesseract.esm.min.js";
 import { readableParagraphs } from "../core/ocr-blocks.js";
-import { translateLocally } from "./local-model.js";
+import { configureLocalModel, translateLocally } from "../core/local-model.js";
 
 const url = (path) => chrome.runtime.getURL(`vendor/${path}`);
 const workers = new Map();
@@ -26,6 +26,11 @@ async function read(image, language) {
   const { data } = await worker.recognize(image, {}, { blocks: true });
   return { width: bitmap.width, paragraphs: readableParagraphs(data.blocks, language) };
 }
+
+configureLocalModel({
+  wasmPaths: chrome.runtime.getURL("vendor/ort/"),
+  progress: (percent) => chrome.runtime.sendMessage({ type: "modelProgress", percent }),
+});
 
 const handlers = {
   "offscreen:ocr": ({ image, language }) => read(image, language),

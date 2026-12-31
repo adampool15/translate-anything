@@ -1,0 +1,9 @@
+{
+  "name": "translate-anything-desktop",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "prepare-ui": "node scripts/prepare-ui.mjs",
+    "build": "npm run prepare-ui && npx --yes @tauri-apps/cli@2.13.1 build"
+  }
+}

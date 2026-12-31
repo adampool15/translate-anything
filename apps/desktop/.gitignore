@@ -1,0 +1,4 @@
+ui/src/
+ui/vendor/
+src-tauri/target/
+src-tauri/gen/

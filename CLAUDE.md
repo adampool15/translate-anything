@@ -8,6 +8,8 @@ Especificación: `docs/superpowers/specs/2026-12-31-translate-anything-design.md
 - `cargo fmt --all --check`
 - `./scripts/check-file-length.sh`
 
+- Aplicación (`apps/desktop`): `npm run prepare-ui && python3 e2e/test_ui.py`, y `cargo test` en `src-tauri`
+
 ## Reglas
 - TDD: primero la prueba que falla.
 - Máximo 200 líneas por archivo de código. Las pruebas van en `tests/`.

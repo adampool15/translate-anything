@@ -23,3 +23,24 @@ jobs:
           fi
         env:
           GH_TOKEN: ${{ github.token }}
+  windows-app:
+    needs: extension
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm ci && npm run vendor
+        working-directory: extension
+      - run: cargo test --locked
+        working-directory: apps/desktop/src-tauri
+      - run: npm run build
+        working-directory: apps/desktop
+      - run: |
+          tag="v$(jq -r .version extension/manifest.json)"
+          if ! gh release view "$tag" --json assets -q '.assets[].name' | grep -q '\.exe$'; then
+            gh release upload "$tag" apps/desktop/src-tauri/target/release/bundle/nsis/*.exe
+          fi
+        env:
+          GH_TOKEN: ${{ github.token }}

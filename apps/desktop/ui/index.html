@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Translate Anything</title>
+    <link rel="icon" href="icon.png">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header>
+      <img src="icon.png" alt="">
+      <div>
+        <h1>Translate Anything</h1>
+        <p>Selecciona texto en cualquier programa y pulsa <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>T</kbd></p>
+      </div>
+    </header>
+    <div class="row">
+      <label>A <select id="target"></select></label>
+      <label>Motor <select id="engine"></select></label>
+    </div>
+    <textarea id="source" placeholder="Escribe o pega texto" maxlength="5000" autofocus></textarea>
+    <button id="translate">Traducir <small>Ctrl + Intro</small></button>
+    <output id="result" aria-live="polite"></output>
+    <div class="row actions">
+      <p id="status" role="status"></p>
+      <button id="speak" class="quiet">Escuchar</button>
+      <button id="copy" class="quiet">Copiar</button>
+    </div>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

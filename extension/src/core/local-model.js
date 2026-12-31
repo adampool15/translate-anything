@@ -4,16 +4,23 @@ import { env, pipeline } from "../../vendor/transformers.min.js";
 const MODEL = "Xenova/opus-mt-en-es";
 
 env.allowLocalModels = false;
-env.backends.onnx.wasm.wasmPaths = chrome.runtime.getURL("vendor/ort/");
 env.backends.onnx.wasm.numThreads = 1; // extension pages are not cross-origin isolated
 
 let loading = null;
 let queue = Promise.resolve(); // one inference at a time
 
-function report(progress) {
-  if (progress.status !== "progress_total") return;
-  const percent = Math.round(progress.progress);
-  chrome.runtime.sendMessage({ type: "modelProgress", percent: percent < 100 ? percent : 0 });
+let onProgress = () => {};
+
+/** `wasmPaths` is where the runtime files live; `progress` receives 1..99, then 0 when done. */
+export function configureLocalModel({ wasmPaths, progress }) {
+  env.backends.onnx.wasm.wasmPaths = wasmPaths;
+  onProgress = progress;
+}
+
+function report(event) {
+  if (event.status !== "progress_total") return;
+  const percent = Math.round(event.progress);
+  onProgress(percent < 100 ? percent : 0);
 }
 
 function load() {

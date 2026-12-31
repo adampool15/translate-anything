@@ -1,0 +1,37 @@
+# A workspace of its own: building it needs the system webview, the core crates do not.
+[workspace]
+
+[package]
+name = "translate-anything"
+version = "0.4.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+
+[lib]
+name = "translate_anything"
+
+[dependencies]
+ta-application = { path = "../../../crates/application" }
+ta-domain = { path = "../../../crates/domain" }
+ta-engines = { path = "../../../crates/engines" }
+tauri = { version = "2", features = ["tray-icon"] }
+tauri-plugin-global-shortcut = "2"
+tauri-plugin-single-instance = "2"
+arboard = "3"
+enigo = "0.6"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dev-dependencies]
+async-trait = "0.1"
+tokio = { version = "1", features = ["macros", "rt"] }
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[profile.release]
+lto = true
+codegen-units = 1
+opt-level = "s"
+strip = true
