@@ -12,8 +12,14 @@ fn language_normalizes_case() {
 
 #[test]
 fn language_rejects_invalid_tags() {
-    for tag in ["", "e", "english", "es_PE", "es-", "es-PERU", "12", "es&x=1"] {
-        assert_eq!(Language::parse(tag), Err(DomainError::InvalidLanguage), "{tag}");
+    for tag in [
+        "", "e", "english", "es_PE", "es-", "es-PERU", "12", "es&x=1",
+    ] {
+        assert_eq!(
+            Language::parse(tag),
+            Err(DomainError::InvalidLanguage),
+            "{tag}"
+        );
     }
 }
 

@@ -71,7 +71,7 @@ impl TranslationEngine for FakeEngine {
         let take = |left: usize| left.checked_sub(1);
         if self
             .failures_left
-            .fetch_update(Ordering::SeqCst, Ordering::SeqCst, take)
+            .try_update(Ordering::SeqCst, Ordering::SeqCst, take)
             .is_ok()
         {
             return Err(EngineError::Unavailable);
