@@ -16,7 +16,8 @@
       "div",
       `position:absolute; left:${box.x * scale}px; top:${box.y * scale}px;` +
         `width:${box.width * scale}px; min-height:${box.height * scale}px;` +
-        `background:#fffffff2; color:#111; font:${size}px/1.2 system-ui; border-radius:3px;`,
+        `background:#1b1e2df2; color:#fff; font:600 ${size}px/1.25 system-ui;` +
+        "border-radius:8px; padding:2px 6px; box-shadow:0 2px 10px #0006;",
       box.text,
     );
   }
@@ -32,7 +33,9 @@
     host.title = "Clic para quitar la traducción";
     host.addEventListener("click", () => host.remove());
     if (notice) {
-      const style = "padding:8px 12px; background:#1f2328; color:#fff; font:14px system-ui;";
+      const style =
+        "margin:12px; padding:10px 14px; border-radius:12px; background:#1b1e2d; color:#fff;" +
+        "font:600 14px system-ui; box-shadow:0 8px 24px #0006;";
       root.append(TA.element("div", style, notice));
     } else {
       root.append(...boxes.map((box) => boxElement(box, area.width / width)));

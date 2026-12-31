@@ -1,0 +1,39 @@
+:root {
+  color-scheme: light dark;
+  --bg: #f6f7fb;
+  --card: #fff;
+  --text: #171a2b;
+  --muted: #6b7088;
+  --line: #e4e6f0;
+  --accent: #6d5dfc;
+  --accent-2: #12b8a6;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #12141f; --card: #1b1e2d; --text: #eef0fa; --muted: #9aa0bb; --line: #2b2f45; }
+}
+* { box-sizing: border-box; margin: 0; }
+body { width: 320px; padding: 14px; background: var(--bg); color: var(--text);
+  font: 13px/1.4 "Segoe UI Variable", "Segoe UI", system-ui, sans-serif; }
+header { display: flex; gap: 10px; align-items: center; margin-bottom: 12px; }
+header img { width: 34px; height: 34px; }
+h1 { font-size: 15px; }
+header p, small { color: var(--muted); font-size: 11px; }
+section { background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+  padding: 4px 12px; margin-bottom: 10px; }
+label { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 9px 0; }
+label + label { border-top: 1px solid var(--line); }
+input[type="checkbox"] { appearance: none; width: 36px; height: 20px; border-radius: 20px;
+  background: var(--line); position: relative; cursor: pointer; transition: background 0.15s; flex: none; }
+input[type="checkbox"]::after { content: ""; position: absolute; top: 2px; left: 2px; width: 16px;
+  height: 16px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px #0004; transition: left 0.15s; }
+input:checked { background: var(--accent) !important; }
+input:checked::after { left: 18px !important; }
+select { font: inherit; color: inherit; background: var(--bg); border: 1px solid var(--line);
+  border-radius: 8px; padding: 4px 8px; min-width: 130px; }
+button { width: 100%; padding: 10px; border: 0; border-radius: 12px; cursor: pointer; color: #fff;
+  font: 600 13px/1 inherit; background: linear-gradient(120deg, var(--accent), var(--accent-2)); }
+button:hover { filter: brightness(1.08); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+#status { text-align: center; padding: 9px 4px 4px; color: var(--muted); }
+#status.error { color: #e5484d; font-weight: 600; }
+small { display: block; text-align: center; margin-top: 6px; }

@@ -1,21 +1,26 @@
 <!doctype html>
 <html lang="es">
   <meta charset="utf-8" />
-  <style>
-    body { font: 14px system-ui; width: 260px; margin: 12px; }
-    label { display: block; margin: 8px 0; }
-    select, button { font: inherit; }
-    button { width: 100%; padding: 6px; }
-    small { display: block; color: #666; margin-top: 8px; }
-    #status { font-weight: 600; }
-    #status.error { color: #b00020; }
-  </style>
-  <label><input type="checkbox" id="active" /> Traducir esta pestaña</label>
-  <label><input type="checkbox" id="always" /> Siempre en este sitio</label>
-  <label>Traducir a <select id="target"></select></label>
-  <label>Idioma en las imágenes <select id="ocrSource"></select></label>
-  <button id="screen">Traducir lo que se ve (imágenes)</button>
-  <label id="status"></label>
-  <small>El texto se envía a Google Translate o MyMemory. Las imágenes se leen en tu equipo. Clic derecho para traducir una selección o una imagen.</small>
+  <title>Translate Anything</title>
+  <link rel="icon" href="../../icons/32.png" />
+  <link rel="stylesheet" href="popup.css" />
+  <header>
+    <img src="../../icons/48.png" alt="" />
+    <div>
+      <h1>Translate Anything</h1>
+      <p>Traduce sin salir de donde estás</p>
+    </div>
+  </header>
+  <section>
+    <label>Traducir esta pestaña <input type="checkbox" id="active" /></label>
+    <label>Siempre en este sitio <input type="checkbox" id="always" /></label>
+  </section>
+  <section>
+    <label>Traducir a <select id="target"></select></label>
+    <label>Texto en imágenes <select id="ocrSource"></select></label>
+  </section>
+  <button id="screen">Traducir lo que se ve</button>
+  <p id="status" role="status"></p>
+  <small>Clic derecho: traducir selección o imagen. El texto se envía a Google o MyMemory.</small>
   <script src="popup.js" type="module"></script>
 </html>

@@ -4,7 +4,10 @@
   let current = null;
 
   function speaker(label, text, lang) {
-    const button = TA.element("button", "margin:6px 6px 0 0; cursor:pointer;", label);
+    const style =
+      "margin:10px 6px 0 0; padding:5px 10px; border:0; border-radius:8px; cursor:pointer;" +
+      "background:#ffffff1f; color:#fff; font:600 12px system-ui;";
+    const button = TA.element("button", style, label);
     button.addEventListener("click", () => {
       speechSynthesis.cancel();
       const speech = new SpeechSynthesisUtterance(text);
@@ -25,10 +28,15 @@
     const { host, root } = TA.createLayer(`position:fixed; left:${left}px; top:${top}px;`);
     const card = TA.element(
       "div",
-      "width:300px; max-height:240px; overflow:auto; padding:10px 12px; border-radius:8px;" +
-        "background:#1f2328; color:#fff; font:14px/1.4 system-ui; box-shadow:0 4px 16px #0006;",
+      "width:300px; max-height:240px; overflow:auto; padding:14px; border-radius:16px;" +
+        "background:#1b1e2df7; color:#eef0fa; font:14px/1.5 system-ui; border:1px solid #6d5dfc66;" +
+        "box-shadow:0 12px 32px #0007;",
     );
-    const close = TA.element("button", "float:right; cursor:pointer;", "✕");
+    const close = TA.element(
+      "button",
+      "float:right; border:0; background:none; color:#9aa0bb; cursor:pointer; font-size:14px;",
+      "✕",
+    );
     close.addEventListener("click", () => host.remove());
     const original = document.documentElement.lang;
     card.append(
