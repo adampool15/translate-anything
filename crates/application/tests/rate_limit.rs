@@ -3,8 +3,8 @@ mod support;
 use std::sync::Arc;
 use std::time::Duration;
 
-use ta_application::TokenBucket;
 use support::FakeClock;
+use ta_application::TokenBucket;
 
 #[test]
 fn exhausts_capacity_and_reports_the_wait() {

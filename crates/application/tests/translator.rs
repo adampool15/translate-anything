@@ -3,9 +3,9 @@ mod support;
 use std::sync::Arc;
 use std::time::Duration;
 
+use support::{FakeClock, FakeEngine, request};
 use ta_application::{EngineSlot, Policy, TokenBucket, TranslateError, Translator};
 use ta_domain::{Language, Locality, SourceLanguage, TranslationRequest};
-use support::{FakeClock, FakeEngine, request};
 
 fn slot(engine: &Arc<FakeEngine>, capacity: u32) -> EngineSlot {
     let limiter = TokenBucket::new(capacity, 1.0, Arc::new(FakeClock::new()));
