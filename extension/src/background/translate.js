@@ -1,5 +1,4 @@
 import { onlineEngine, withFallback } from "../core/engines.js";
-import { checkLocalSupport } from "../core/local-support.js";
 import { createTranslator } from "../core/translator.js";
 import { askOffscreen } from "./offscreen.js";
 import { readSettings } from "./settings.js";
@@ -7,8 +6,7 @@ import { readSettings } from "./settings.js";
 const translators = new Map(); // one cache per engine choice and target language
 
 async function localEngine(text, target) {
-  checkLocalSupport(text, target);
-  return askOffscreen({ type: "offscreen:translate", text });
+  return askOffscreen({ type: "offscreen:translate", text, target });
 }
 
 const ENGINE_BY_CHOICE = {

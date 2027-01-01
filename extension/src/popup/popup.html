@@ -3,6 +3,7 @@
   <meta charset="utf-8" />
   <title>Translate Anything</title>
   <link rel="icon" href="../../icons/32.png" />
+  <link rel="stylesheet" href="../core/theme.css" />
   <link rel="stylesheet" href="popup.css" />
   <header>
     <img src="../../icons/48.png" alt="" />
@@ -19,9 +20,10 @@
     <label>Traducir a <select id="target"></select></label>
     <label>Texto en imágenes <select id="ocrSource"></select></label>
     <label>Motor <select id="engine"></select></label>
+    <label>Tema <select id="theme"></select></label>
   </section>
   <button id="screen">Traducir lo que se ve</button>
   <p id="status" role="status"></p>
-  <small>Clic derecho: traducir selección o imagen. En automático se usa Google o MyMemory y, si fallan, tu equipo (inglés a español).</small>
+  <small>Clic derecho: traducir selección o imagen. En automático se usa Google o MyMemory y, si fallan, tu equipo.</small>
   <script src="popup.js" type="module"></script>
 </html>

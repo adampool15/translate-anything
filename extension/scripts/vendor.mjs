@@ -1,5 +1,7 @@
 // Copies the OCR engine and language data next to the extension: MV3 forbids remote code.
 import { cp, mkdir, rm } from "node:fs/promises";
+import { fileURLToPath } from "node:url";
+import { buildDictionary } from "./dictionary.mjs";
 import { OCR_SOURCES } from "../src/core/languages.js";
 
 const at = (path) => new URL(`../${path}`, import.meta.url);
@@ -28,3 +30,5 @@ for (const language of Object.keys(OCR_SOURCES)) {
   const source = at(`node_modules/@tesseract.js-data/${language}/4.0.0_best_int/${file}`);
   await cp(source, at(`vendor/lang/${file}`));
 }
+await mkdir(at("vendor/dict"), { recursive: true });
+await buildDictionary(fileURLToPath(at("vendor/dict/en-es.json")));

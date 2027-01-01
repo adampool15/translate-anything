@@ -19,7 +19,7 @@
 
   TA.clearBubble = () => current?.remove();
 
-  TA.showBubble = ({ text, result, target }) => {
+  TA.showBubble = ({ text, result, target, meanings }) => {
     current?.remove();
     const range = getSelection().rangeCount ? getSelection().getRangeAt(0) : null;
     const rect = range?.getBoundingClientRect() ?? { left: 20, bottom: 20 };
@@ -42,6 +42,12 @@
     card.append(
       close,
       TA.element("div", "white-space:pre-wrap;", result),
+      TA.element(
+        "div",
+        `display:${meanings ? "block" : "none"}; margin-top:8px; padding-top:8px;` +
+          "border-top:1px solid #ffffff26; color:#c7cbe0; font:13px/1.5 system-ui;",
+        meanings,
+      ),
       speaker("🔊 Traducción", result, target),
       speaker("🔊 Original", text, original),
     );

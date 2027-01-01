@@ -1,5 +1,5 @@
 """The window in Chrome, with the Rust side faked: online answers, then fails over to the model."""
-import functools, json, threading
+import base64, functools, json, threading
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
@@ -7,11 +7,12 @@ from playwright.sync_api import expect, sync_playwright
 
 UI = Path(__file__).resolve().parents[1] / "ui"
 FAKE_TAURI = """window.__TAURI__ = {
-  core: { invoke: async (_, { text }) => {
+  core: { invoke: async (command, { text } = {}) => {
+    if (command === "pending_text") return null;
     if (window.offline) throw "Los servicios en línea no respondieron.";
     return "EN LINEA " + text;
   } },
-  event: { listen: async (_, handler) => { window.select = (payload) => handler({ payload }); } },
+  event: { listen: async (name, handler) => { window[name] = (payload) => handler({ payload }); } },
 };"""
 
 
@@ -38,16 +39,29 @@ with sync_playwright() as playwright:
     page.add_init_script(FAKE_TAURI)
     page.goto(f"http://127.0.0.1:{server.server_port}/index.html")
 
-    page.evaluate("select('Hello')")
+    page.evaluate("selection('Hello')")
     expect(page.locator("#result")).to_have_text("EN LINEA Hello")
-    page.evaluate("select(null)")
+    page.evaluate("selection(null)")
     expect(page.locator("#status")).to_have_text("No había texto seleccionado.")
 
     page.evaluate("window.offline = true")
-    page.evaluate("select('The door is locked')")
+    page.evaluate("selection('The door is locked')")
     expect(page.locator("#status")).to_have_text("Traducido en tu equipo", timeout=400_000)
     print("local:", page.locator("#result").inner_text())
     page.screenshot(path="/tmp/app-ui.png")
+
+    page.evaluate("window.offline = false")
+    page.select_option("#theme", "dark")
+    page.evaluate("selection('door')")
+    expect(page.locator("#meanings")).to_contain_text("puerta")
+    page.screenshot(path="/tmp/app-dark.png")
+
+    sign = UI.parents[2] / "extension" / "e2e" / "site" / "sign.png"
+    data = "data:image/png;base64," + base64.b64encode(sign.read_bytes()).decode()
+    page.evaluate("url => screen(url)", data)
+    expect(page.locator("#status")).to_have_text("Pantalla traducida", timeout=90_000)
+    expect(page.locator("#picture")).to_contain_text("The door is locked")
+    page.screenshot(path="/tmp/app-screen.png")
     assert not errors, errors
     browser.close()
 server.shutdown()

@@ -17,6 +17,12 @@ export const ENGINES = {
   local: "Solo en mi equipo",
 };
 
+export const THEMES = {
+  auto: "Como el sistema",
+  light: "Claro",
+  dark: "Oscuro",
+};
+
 export const OCR_SOURCES = {
   eng: "Inglés",
   jpn: "Japonés",

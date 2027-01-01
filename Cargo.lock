@@ -834,7 +834,7 @@ dependencies = [
 
 [[package]]
 name = "ta-application"
-version = "0.1.0"
+version = "0.5.0"
 dependencies = [
  "async-trait",
  "lru",
@@ -844,8 +844,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "ta-bridge"
+version = "0.5.0"
+dependencies = [
+ "async-trait",
+ "serde_json",
+ "ta-application",
+ "ta-domain",
+ "ta-engines",
+ "tokio",
+]
+
+[[package]]
 name = "ta-domain"
-version = "0.1.0"
+version = "0.5.0"
 dependencies = [
  "async-trait",
  "thiserror",
@@ -853,7 +865,7 @@ dependencies = [
 
 [[package]]
 name = "ta-engines"
-version = "0.1.0"
+version = "0.5.0"
 dependencies = [
  "async-trait",
  "reqwest",

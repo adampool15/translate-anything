@@ -1,5 +1,6 @@
 //! The real clipboard and keyboard.
 
+use std::sync::{Mutex, PoisonError};
 use std::time::Duration;
 
 use arboard::{Clipboard, ImageData};
@@ -12,12 +13,12 @@ pub enum Saved {
     Nothing,
 }
 
-struct System {
-    clipboard: Clipboard,
+struct System<'a> {
+    clipboard: &'a mut Clipboard,
     keyboard: Enigo,
 }
 
-impl Desktop for System {
+impl Desktop for System<'_> {
     type Saved = Saved;
 
     fn take_clipboard(&mut self) -> Saved {
@@ -50,18 +51,27 @@ impl Desktop for System {
             let _ = self.keyboard.key(key, Direction::Release);
         }
         #[cfg(windows)]
-        let c = Key::C;
-        #[cfg(not(windows))]
-        let c = Key::Unicode('c');
-        let _ = self.keyboard.key(Key::Control, Direction::Press);
+        let (modifier, c) = (Key::Control, Key::C);
+        #[cfg(target_os = "macos")]
+        let (modifier, c) = (Key::Meta, Key::Other(8)); // the C key code, whatever the layout
+        #[cfg(all(not(windows), not(target_os = "macos")))]
+        let (modifier, c) = (Key::Control, Key::Unicode('c'));
+        let _ = self.keyboard.key(modifier, Direction::Press);
         let _ = self.keyboard.key(c, Direction::Click);
-        let _ = self.keyboard.key(Key::Control, Direction::Release);
+        let _ = self.keyboard.key(modifier, Direction::Release);
     }
 }
 
+// Linux keeps clipboard contents only while their owner lives, so one is kept for good.
+static CLIPBOARD: Mutex<Option<Clipboard>> = Mutex::new(None);
+
 pub fn selected_text() -> Option<String> {
+    let mut kept = CLIPBOARD.lock().unwrap_or_else(PoisonError::into_inner);
+    if kept.is_none() {
+        *kept = Clipboard::new().ok();
+    }
     let mut system = System {
-        clipboard: Clipboard::new().ok()?,
+        clipboard: kept.as_mut()?,
         keyboard: Enigo::new(&Settings::default()).ok()?,
     };
     capture_selection(&mut system, Duration::from_millis(25))

@@ -1,0 +1,18 @@
+[package]
+name = "ta-bridge"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+serde_json = "1"
+ta-application = { path = "../application" }
+ta-domain = { path = "../domain" }
+ta-engines = { path = "../engines" }
+
+[dev-dependencies]
+async-trait.workspace = true
+tokio.workspace = true
+
+[lints]
+workspace = true

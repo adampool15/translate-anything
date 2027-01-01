@@ -1,4 +1,5 @@
-import { ENGINES, OCR_SOURCES, TARGETS } from "../core/languages.js";
+import { applyTheme } from "../core/theme.js";
+import { ENGINES, OCR_SOURCES, TARGETS, THEMES } from "../core/languages.js";
 
 const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
 const $ = (id) => document.querySelector(`#${id}`);
@@ -17,7 +18,8 @@ async function send(message) {
 async function refresh() {
   const state = await send({ type: "state" });
   for (const id of ["active", "always"]) $(id).checked = state[id];
-  for (const id of ["target", "ocrSource", "engine"]) $(id).value = state[id];
+  for (const id of ["target", "ocrSource", "engine", "theme"]) $(id).value = state[id];
+  applyTheme(state.theme);
   $("status").classList.toggle("error", Boolean(state.error));
   const { model } = await chrome.storage.session.get("model");
   $("status").textContent = model
@@ -29,10 +31,15 @@ async function refresh() {
 
 const run = (action) => action().catch((error) => fail(`Error: ${error.message}`));
 
-for (const [id, options] of [["target", TARGETS], ["ocrSource", OCR_SOURCES], ["engine", ENGINES]]) {
+for (const [id, options] of [
+  ["target", TARGETS], ["ocrSource", OCR_SOURCES], ["engine", ENGINES], ["theme", THEMES],
+]) {
   $(id).append(...Object.entries(options).map(([value, label]) => new Option(label, value)));
   $(id).addEventListener("change", () =>
-    run(() => send({ type: "setLanguage", name: id, value: $(id).value })),
+    run(async () => {
+      await send({ type: "setOption", name: id, value: $(id).value });
+      if (id === "theme") applyTheme($(id).value);
+    }),
   );
 }
 for (const [id, type] of [["active", "setActive"], ["always", "setAlways"]]) {

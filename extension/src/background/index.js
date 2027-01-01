@@ -1,4 +1,5 @@
-import { ENGINES, OCR_SOURCES, TARGETS } from "../core/languages.js";
+import { ENGINES, OCR_SOURCES, TARGETS, THEMES } from "../core/languages.js";
+import { sendToApp } from "./app-link.js";
 import { translateImage } from "./images.js";
 import { translateSelection } from "./selection.js";
 import { readSettings, siteOf, writeSettings } from "./settings.js";
@@ -6,7 +7,7 @@ import { readStatus, translateForTab } from "./status.js";
 import { ensureInjected, isActive, setActive, setAlways } from "./tabs.js";
 import { translateTexts } from "./translate.js";
 
-const LANGUAGE_SETTINGS = { target: TARGETS, ocrSource: OCR_SOURCES, engine: ENGINES };
+const OPTIONS = { target: TARGETS, ocrSource: OCR_SOURCES, engine: ENGINES, theme: THEMES };
 // Content scripts live inside web pages, so they only get to ask for translations.
 const FOR_PAGES = new Set(["translate", "isActive"]);
 
@@ -25,8 +26,8 @@ const handlers = {
   },
   setActive: ({ tab, value }) => setActive(tab, value),
   setAlways: ({ tab, value }) => setAlways(tab, value),
-  setLanguage: ({ name, value }) => {
-    if (!Object.hasOwn(LANGUAGE_SETTINGS[name] ?? {}, value)) throw new Error("unknown language");
+  setOption: ({ name, value }) => {
+    if (!Object.hasOwn(OPTIONS[name] ?? {}, value)) throw new Error("unknown option");
     return writeSettings({ [name]: value });
   },
   translateScreen: ({ tab }) => void translateImage(tab, ""),
@@ -45,6 +46,7 @@ chrome.runtime.onMessage.addListener((message, sender, reply) => {
 
 const MENUS = [
   { id: "selection", title: "Traducir selección", contexts: ["selection"] },
+  { id: "app", title: "Enviar a la aplicación", contexts: ["selection"] },
   { id: "image", title: "Traducir imagen", contexts: ["image"] },
   { id: "screen", title: "Traducir lo que se ve (imágenes y juegos)", contexts: ["page", "frame"] },
 ];
@@ -61,6 +63,7 @@ chrome.runtime.onInstalled.addListener(async () => {
 chrome.contextMenus.onClicked.addListener((info, tab) => {
   const actions = {
     selection: () => translateSelection(tab, info.selectionText, info.frameId),
+    app: () => sendToApp(tab, info.selectionText, info.frameId),
     image: () => translateImage(tab, info.srcUrl, info.frameId),
     screen: () => translateImage(tab, ""),
   };

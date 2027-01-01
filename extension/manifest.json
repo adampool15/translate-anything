@@ -1,14 +1,15 @@
 {
   "manifest_version": 3,
   "name": "Translate Anything",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Traduce páginas, juegos, selecciones e imágenes sin salir de donde estás.",
   "permissions": [
     "storage",
     "activeTab",
     "scripting",
     "contextMenus",
-    "offscreen"
+    "offscreen",
+    "nativeMessaging"
   ],
   "host_permissions": [
     "<all_urls>"
@@ -61,5 +62,6 @@
     "32": "icons/32.png",
     "48": "icons/48.png",
     "128": "icons/128.png"
-  }
+  },
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAsFbU/g4CuzUPVOUwC9gw5ObJnuz0Yojcw/bl3a14WWl/liTEBj6OtFxJVVAaWxXS3qFVJb6S6tbjgFQ0eryBrhQj0P2ZPAxbmLmT3AT6J2Ijx0yrd6LcprKbjqUMaldyBV7xQiG8f6odNCJqDGFpbjrTkCdPgRy6YBAq4AGjsEGrtO9wFvj0X7C3mL1ITwgTu8WDVIkF9WfsDW2PqjepTkJNmQY3KfySI33ayeVxkAB1ZIPGLDFgmjK2FiO38dZQtsTMV/fTyBDMKVrGpmLS8zrF6nTvHWl+XJHHK/l14RsGKrX8f7RHHf+ec5lGLKwTrX6Or1XfhpeUOvydhOSvzQIDAQAB"
 }

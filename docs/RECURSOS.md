@@ -7,6 +7,8 @@ Revisados en diciembre de 2026. Antes de integrar uno hay que confirmar su licen
 |---|---|---|
 | Tesseract.js y datos `tessdata` | OCR en el equipo | Apache-2.0 y MIT (paquetes npm) |
 | Google Translate (punto `gtx`) | Motor principal | No oficial, sin garantías |
+| FreeDict+WikDict eng-spa | Diccionario sin internet | CC BY-SA 4.0 |
+| Modelos opus-mt (Helsinki-NLP) | Traducción local | Ver cada modelo |
 | MyMemory | Motor de respaldo | API gratuita con cuota diaria |
 | Voz del navegador (`speechSynthesis`) | Leer en voz alta | Incluida en el navegador |
 

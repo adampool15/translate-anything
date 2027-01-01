@@ -3,7 +3,7 @@
 
 [package]
 name = "translate-anything"
-version = "0.4.0"
+version = "0.5.0"
 edition = "2024"
 license = "GPL-3.0-or-later"
 
@@ -12,20 +12,21 @@ name = "translate_anything"
 
 [dependencies]
 ta-application = { path = "../../../crates/application" }
-ta-domain = { path = "../../../crates/domain" }
-ta-engines = { path = "../../../crates/engines" }
+ta-bridge = { path = "../../../crates/bridge" }
 tauri = { version = "2", features = ["tray-icon"] }
 tauri-plugin-global-shortcut = "2"
 tauri-plugin-single-instance = "2"
 arboard = "3"
 enigo = "0.6"
+base64 = "0.22"
+image = { version = "0.25", default-features = false, features = ["png"] }
+xcap = "0.6"
+
+[target.'cfg(windows)'.dependencies]
+winreg = "0.55"
 
 [build-dependencies]
 tauri-build = { version = "2", features = [] }
-
-[dev-dependencies]
-async-trait = "0.1"
-tokio = { version = "1", features = ["macros", "rt"] }
 
 [lints.rust]
 unsafe_code = "forbid"

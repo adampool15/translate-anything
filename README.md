@@ -1,54 +1,113 @@
-# Translate Anything
+<div align="center">
 
-Traduce cualquier cosa donde estás, sin salir de la página. Código abierto, GPL-3.0-or-later.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/marca/logo-oscuro.svg">
+  <img src="docs/marca/logo-claro.svg" width="420" alt="Translate Anything">
+</picture>
 
-**Estado: versión temprana.** La extensión funciona en pruebas automáticas con un motor simulado.
-La aplicación de Windows está recién creada y no se ha probado en Windows real.
+**Traduce lo que estás viendo, sin salir de donde estás.**<br>
+Extensión para Brave, Chrome y Edge, y aplicación de escritorio. Sin anuncios, sin cuentas y sin telemetría.
 
-## Qué hace la extensión
-- Traduce la página y los juegos incrustados en marcos de otros dominios.
-- Traduce una selección (clic derecho) y la lee en voz alta.
-- Lee texto dentro de imágenes (clic derecho) o de lo que se ve (`Alt+Shift+T`), en tu equipo.
-- Si Google y MyMemory bloquean o fallan, traduce en tu equipo (solo de inglés a español). También
-  puedes elegir **Solo en mi equipo**. La primera vez descarga un modelo de unos 110 MB.
-- Destino: español, inglés, portugués, chino, japonés, coreano, ruso, francés, alemán, italiano.
-- Texto en imágenes: inglés, japonés, chino, coreano, ruso, portugués.
+[![Descargar para Windows](https://img.shields.io/badge/Descargar-Windows-4F46E5?style=for-the-badge)](https://github.com/adampool15/translate-anything/releases/latest/download/TranslateAnything-Windows.exe)
+[![Descargar la extensión](https://img.shields.io/badge/Descargar-Extensión-111318?style=for-the-badge&logo=googlechrome&logoColor=white)](https://github.com/adampool15/translate-anything/releases/latest/download/TranslateAnything-Extension.zip)
 
-## Instalar (Brave, Chrome o Edge)
-1. Descarga `translate-anything-extension.zip` desde
-   [Releases](https://github.com/adampool15/translate-anything/releases/latest) y descomprímelo.
+[macOS (experimental)](https://github.com/adampool15/translate-anything/releases/latest/download/TranslateAnything-macOS.dmg) ·
+[Linux AppImage (experimental)](https://github.com/adampool15/translate-anything/releases/latest/download/TranslateAnything-Linux.AppImage) ·
+[.deb](https://github.com/adampool15/translate-anything/releases/latest/download/TranslateAnything-Linux.deb) ·
+[Todas las versiones](https://github.com/adampool15/translate-anything/releases)
+
+[![Versión](https://img.shields.io/github/v/release/adampool15/translate-anything?label=versión&color=4F46E5)](CHANGELOG.md)
+[![Compilación](https://github.com/adampool15/translate-anything/actions/workflows/ci.yml/badge.svg)](https://github.com/adampool15/translate-anything/actions/workflows/ci.yml)
+![Licencia](https://img.shields.io/badge/licencia-GPL--3.0-22c55e)
+
+[Instalación](#instalación) · [Qué hace](#qué-hace) · [Agentes de IA](docs/MCP.md) · [Privacidad](#privacidad) · [Cambios](CHANGELOG.md)
+
+</div>
+
+| Antes | Después |
+|:---:|:---:|
+| <img src="docs/img/antes.png" width="420" alt="Página de demostración en inglés"> | <img src="docs/img/despues.png" width="420" alt="La misma página en español"> |
+
+## Qué hace
+
+| | Extensión | Aplicación |
+|---|:---:|:---:|
+| Traducir la página y los juegos web, y dejar un sitio siempre en español | ✅ | |
+| Traducir una selección y escucharla | ✅ | ✅ en cualquier programa |
+| Leer texto de imágenes y de la pantalla (OCR en tu equipo) | ✅ | ✅ |
+| Diccionario inglés-español sin internet (68 800 entradas) | ✅ | ✅ |
+| Motor local cuando los servicios en línea fallan | ✅ | ✅ |
+| Tema claro, oscuro o el del sistema | ✅ | ✅ |
+| Servidor MCP para agentes de IA | | ✅ |
+
+**Traduce a** español, inglés, portugués, chino, japonés, coreano, ruso, francés, alemán e italiano.
+**Lee en imágenes** inglés, japonés, chino, coreano, ruso y portugués.
+**Sin internet** traduce de inglés, japonés, chino, coreano y ruso a español (los cuatro últimos pasando por inglés, con menos precisión).
+
+| Diccionario al seleccionar | Extensión, claro | Extensión, oscuro |
+|:---:|:---:|:---:|
+| <img src="docs/img/seleccion.png" width="420" alt="Burbuja con la definición de la palabra"> | <img src="docs/img/extension-light.png" width="200" alt="Panel de la extensión en modo claro"> | <img src="docs/img/extension-dark.png" width="200" alt="Panel de la extensión en modo oscuro"> |
+
+| Aplicación, claro | Aplicación, oscuro |
+|:---:|:---:|
+| <img src="docs/img/aplicacion-light.png" width="300" alt="Aplicación en modo claro"> | <img src="docs/img/aplicacion-dark.png" width="300" alt="Aplicación en modo oscuro"> |
+
+Las capturas usan contenido de demostración.
+
+## Instalación
+
+### Extensión
+1. Descarga el zip y descomprímelo en una carpeta que no vayas a borrar.
 2. Abre `brave://extensions` o `chrome://extensions` y activa **Modo de desarrollador**.
-3. Pulsa **Cargar descomprimida** y elige la carpeta descomprimida.
-4. Pulsa el icono y marca **Traducir esta pestaña**. Si algo falla, el mismo cuadro muestra el error.
+3. Pulsa **Cargar descomprimida** y elige esa carpeta.
+4. Recarga la página, pulsa el icono y marca **Traducir esta pestaña**.
 
-## Aplicación de Windows
-1. Descarga el instalador `.exe` desde
-   [Releases](https://github.com/adampool15/translate-anything/releases/latest). No está firmado:
-   si Windows avisa, elige **Más información** y luego **Ejecutar de todas formas**.
-2. Selecciona texto en cualquier programa y pulsa `Ctrl+Alt+T`. También puedes escribir en la ventana.
-3. Al cerrar la ventana queda en la bandeja; desde ahí se sale.
+### Aplicación en Windows
+1. Ejecuta `TranslateAnything-Windows.exe`. No está firmado: si Windows avisa, pulsa **Más información** y **Ejecutar de todas formas**.
+2. Usa los atajos:
 
-No copia bien desde programas abiertos como administrador. En una terminal `Ctrl+C` puede
-interrumpir lo que esté en ejecución: no uses el atajo ahí. Todavía no lee la pantalla (OCR).
+| Atajo | Dónde | Acción |
+|---|---|---|
+| `Ctrl+Alt+T` | Cualquier programa | Traducir el texto seleccionado |
+| `Ctrl+Alt+O` | Cualquier programa | Leer y traducir la pantalla principal |
+| `Alt+Shift+T` | Navegador | Traducir lo que se ve en la pestaña |
+
+Al cerrar la ventana queda en la bandeja. Abre la aplicación una vez para que el menú
+**Enviar a la aplicación** de la extensión la encuentre.
+
+### macOS y Linux (experimental)
+Se compilan automáticamente y **nadie los ha probado en un equipo real**. En Mac, abre la app con clic derecho y **Abrir**, y concede los permisos de Accesibilidad y Grabación de pantalla. El enlace con la extensión solo funciona en Windows.
 
 ## Privacidad
-En modo automático el texto a traducir se envía a Google Translate (punto no oficial) o a MyMemory.
-Con **Solo en mi equipo** no sale ningún texto; solo se descarga el modelo desde Hugging Face.
-Las imágenes se leen en tu equipo. No la actives en páginas con datos sensibles.
+
+- En modo automático el texto se envía a Google Translate (punto no oficial) o a MyMemory.
+- Con **Solo en mi equipo** el texto no sale. La primera vez se descarga cada modelo (unos 110 MB) desde Hugging Face.
+- Las imágenes y capturas se leen en tu equipo; solo sale el texto reconocido, si usas el modo automático.
+- No uses la traducción en línea con páginas que muestren datos sensibles.
 
 ## Limitaciones
-- El motor local es menos preciso que Google y solo va de inglés a español.
+
 - Google y MyMemory pueden bloquear temporalmente por exceso de uso.
-- El OCR falla con letras decorativas, texto pequeño o sobre fondos recargados.
-- La traducción de imágenes no sigue el desplazamiento: se repite al moverse.
-- Una frase partida por negritas o enlaces se traduce por trozos.
+- El OCR falla con letras decorativas, texto muy pequeño o fondos recargados.
+- La lectura de pantalla de la aplicación muestra la traducción sobre una copia, no sobre el programa original.
+- `Ctrl+Alt+T` envía `Ctrl+C`: en una terminal puede interrumpir lo que esté corriendo.
+- No hay versión para Android.
+
+## Comprobar la descarga
+
+Cada versión incluye `SHA256SUMS.txt` con la huella de los archivos.
 
 ## Desarrollo
+
     cargo test --workspace
     ./scripts/check-file-length.sh
     cd extension && npm ci && npm run vendor && npm test
-    python3 e2e/test_text.py && python3 e2e/test_images.py
+    python3 e2e/test_text.py && python3 e2e/test_images.py && python3 e2e/test_story.py
     cd ../apps/desktop && npm run prepare-ui && python3 e2e/test_ui.py
     cd src-tauri && cargo test
 
-[Plan](docs/PLAN.md) · [Recursos libres](docs/RECURSOS.md) · [Avisos](NOTICE)
+[Especificación](docs/superpowers/specs/2026-12-31-translate-anything-design.md) · [Plan](docs/PLAN.md) · [Recursos](docs/RECURSOS.md) · [Avisos de terceros](NOTICE) · [Seguridad](SECURITY.md)
+
+## Créditos
+
+Creado por **Diego Sánchez (Diesan)** · [diesan.pages.dev](https://diesan.pages.dev). Licencia [GPL-3.0](LICENSE).

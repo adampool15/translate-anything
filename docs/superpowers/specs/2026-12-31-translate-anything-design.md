@@ -82,6 +82,10 @@ commit. SOLID mediante puertos pequeños e inyección de dependencias.
 principal. Se escribió desde cero y pequeña, sin recortar Translate It; de los proyectos revisados
 no se copió código.
 
+**Cambio en 0.5.0:** a pedido del usuario se publican macOS y Linux como experimentales. La extensión
+es JavaScript sin paso de compilación, no TypeScript/Vue. El MCP y el enlace viven en `crates/bridge`
+y en el mismo ejecutable de la aplicación.
+
 ## 12. Orden de construcción
 1. Núcleo: dominio y caso de uso de traducción.
 2. Motores en línea y consola de prueba.

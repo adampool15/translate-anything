@@ -14,3 +14,10 @@ The extension package also includes:
 Downloaded on first use of the local engine, not included in the package:
 - opus-mt-en-es by Helsinki-NLP, Apache License 2.0, ONNX weights from
   https://huggingface.co/Xenova/opus-mt-en-es
+
+English-Spanish dictionary, included in the packages (converted to JSON):
+- FreeDict+WikDict eng-spa 2026.12.07, CC BY-SA 4.0, by Wiktionary contributors and
+  Karl Bartel (WikDict), https://freedict.org
+
+Other local models, downloaded on first use: opus-mt-{ja,zh,ko,ru}-en by Helsinki-NLP,
+ONNX weights from https://huggingface.co/Xenova (licences on each model page).

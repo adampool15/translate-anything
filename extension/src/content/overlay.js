@@ -41,5 +41,9 @@
       root.append(...boxes.map((box) => boxElement(box, area.width / width)));
     }
     layer = host;
+    // A capture of the visible area is stale as soon as the page moves.
+    if (area.position === "fixed") {
+      addEventListener("scroll", () => host.remove(), { once: true, capture: true });
+    }
   };
 }
