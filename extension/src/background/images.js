@@ -1,3 +1,4 @@
+import { OCR_SOURCES } from "../core/languages.js";
 import { askOffscreen } from "./offscreen.js";
 import { readSettings } from "./settings.js";
 import { addStatus, translateForTab } from "./status.js";
@@ -16,7 +17,6 @@ async function toDataUrl(url) {
   return `data:${response.headers.get("content-type")};base64,${btoa(binary)}`;
 }
 
-
 // Our own boxes must not be read again as part of the page.
 async function captureScreen(tab) {
   await chrome.tabs.sendMessage(tab.id, { type: "clear" }).catch(() => {});
@@ -26,7 +26,8 @@ async function captureScreen(tab) {
 
 async function readText(image) {
   const { ocrSource } = await readSettings();
-  return askOffscreen({ type: "offscreen:ocr", image, language: ocrSource });
+  const read = await askOffscreen({ type: "offscreen:ocr", image, language: ocrSource });
+  return { ...read, language: OCR_SOURCES[ocrSource] };
 }
 
 /** `src` empty means the visible part of the tab, which covers canvas games. */
@@ -37,8 +38,11 @@ export async function translateImage(tab, src, frameId = 0) {
   try {
     const image = src ? await toDataUrl(src) : await captureScreen(tab);
     await show({ notice: "Leyendo la imagen…" });
-    const { width, paragraphs } = await readText(image);
-    if (!paragraphs.length) return await show({ notice: "No encontré texto en la imagen." });
+    const { width, paragraphs, language } = await readText(image);
+    if (!paragraphs.length) {
+      const hint = "Si está en otro idioma, cámbialo en «Texto en imágenes» del panel.";
+      return await show({ notice: `No encontré texto en ${language.toLowerCase()}. ${hint}` });
+    }
     const texts = paragraphs.map((paragraph) => paragraph.text);
     const results = await translateForTab(tab.id, texts, translateTexts);
     const boxes = paragraphs.map(({ box }, index) => ({ ...box, text: results[index] }));

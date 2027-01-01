@@ -1,5 +1,11 @@
 # Cambios
 
+## 0.7.1
+- Corregido: "No encontré texto" en imágenes con letras sobre fotos (memes), cómics pequeños y fondos de color.
+- Cada imagen se lee tres veces (original, letras claras y letras oscuras) y se junta lo mejor.
+- Las columnas ya no se mezclan y se descartan los restos de la foto.
+- El aviso indica en qué idioma se buscó y dónde cambiarlo.
+
 ## 0.7.0
 - Icono nuevo (globo de diálogo con una T), paleta verde agua y logo con Plus Jakarta Sans.
 - Documentación de arquitectura, modelo de datos, proceso y referencias.

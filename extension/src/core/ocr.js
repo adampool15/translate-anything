@@ -1,15 +1,25 @@
 // Reads the text inside an image, on this device.
 import Tesseract from "../../vendor/tesseract.esm.min.js";
-import { readableParagraphs } from "./ocr-blocks.js";
+import { readableLines, toParagraphs } from "./ocr-blocks.js";
+import { PASSES, mergePasses, scaleFor } from "./ocr-passes.js";
 
-const SMALL_WIDTH = 1200; // below this, letters are often too small to be recognised
-
-async function enlarge(image) {
+async function open(image) {
   const bitmap = await createImageBitmap(await (await fetch(image)).blob());
-  const scale = bitmap.width < SMALL_WIDTH ? 2 : 1;
-  const canvas = new OffscreenCanvas(bitmap.width * scale, bitmap.height * scale);
-  canvas.getContext("2d").drawImage(bitmap, 0, 0, canvas.width, canvas.height);
-  return { width: canvas.width, blob: await canvas.convertToBlob() };
+  const scale = scaleFor(bitmap.width, bitmap.height);
+  const width = Math.round(bitmap.width * scale);
+  const height = Math.round(bitmap.height * scale);
+  const canvas = new OffscreenCanvas(width, height);
+  const context = canvas.getContext("2d", { willReadFrequently: true });
+  context.imageSmoothingQuality = "high";
+  context.drawImage(bitmap, 0, 0, width, height);
+  return { canvas, context, original: context.getImageData(0, 0, width, height) };
+}
+
+function prepare({ canvas, context, original }, pass) {
+  const copy = new ImageData(original.data.slice(), original.width, original.height);
+  pass?.(copy.data);
+  context.putImageData(copy, 0, 0);
+  return canvas.convertToBlob();
 }
 
 /** `vendor` is the URL of the folder that holds the Tesseract files. */
@@ -31,9 +41,13 @@ export function createReader(vendor) {
 
   /** Box positions are relative to the returned width. */
   return async (image, language) => {
-    const { width, blob } = await enlarge(image);
+    const opened = await open(image);
     const worker = await workerFor(language);
-    const { data } = await worker.recognize(blob, {}, { blocks: true });
-    return { width, paragraphs: readableParagraphs(data.blocks, language) };
+    const found = [];
+    for (const pass of Object.values(PASSES)) {
+      const { data } = await worker.recognize(await prepare(opened, pass), {}, { blocks: true });
+      found.push(readableLines(data.blocks));
+    }
+    return { width: opened.canvas.width, paragraphs: toParagraphs(mergePasses(found), language) };
   };
 }

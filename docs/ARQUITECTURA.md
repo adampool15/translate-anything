@@ -49,7 +49,7 @@ Con **Solo en mi equipo** se va directo al modelo local.
 ## Imágenes y pantalla
 ```mermaid
 flowchart LR
-  I[Imagen o captura] --> Z[Ampliar si es pequeña] --> O[OCR con Tesseract] --> F[Filtrar párrafos] --> T[Traducir] --> S[Superponer cajas]
+  I[Imagen o captura] --> Z[Ampliar si es pequeña] --> O[OCR en tres pasadas: original, letras claras, letras oscuras] --> F[Juntar líneas y párrafos] --> T[Traducir] --> S[Superponer cajas]
 ```
 
 ## Aplicación de escritorio

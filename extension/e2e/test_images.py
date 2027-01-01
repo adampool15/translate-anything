@@ -22,6 +22,15 @@ with chrome("pictures.html") as (context, worker, page, base):
     expect(overlay).to_contain_text("The door is locked")
     page.screenshot(path="/tmp/page-image.png")
 
+    # Letters over a photo and small comic balloons, as shared on social networks.
+    for name, texts in {
+        "meme.webp": ["when the code", "why it works"],
+        "comic.webp": ["treasure map", "never touched it", "pocket glowing", "my lunch"],
+    }.items():
+        worker.evaluate(CLICK, ["image", base + name])
+        for text in texts:
+            expect(overlay).to_contain_text(re.compile(text, re.I), timeout=60000)
+
     worker.evaluate(CLICK, ["screen", ""])
     expect(page.locator("body ~ [data-traducelo]").last).to_contain_text(
         "Open the treasure chest", timeout=60000

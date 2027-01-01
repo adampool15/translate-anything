@@ -6,7 +6,7 @@ const extension = new URL("../../../extension/", import.meta.url);
 const ui = new URL("../ui/", import.meta.url);
 const shared = [
   "dictionary.js", "languages.js", "local-model.js", "local-plan.js",
-  "ocr-blocks.js", "ocr.js", "theme.css", "theme.js",
+  "ocr-blocks.js", "ocr-passes.js", "ocr.js", "theme.css", "theme.js",
 ];
 
 await rm(new URL("src/", ui), { recursive: true, force: true });
