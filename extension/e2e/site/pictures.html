@@ -1,7 +1,11 @@
 <!doctype html>
 <img id="sign" src="sign.png" width="520" height="160" alt="" />
 <canvas width="520" height="160"></canvas>
+<x-post></x-post>
 <script>
+  document.querySelector("x-post").attachShadow({ mode: "open" }).innerHTML =
+    '<img src="sign-small.png" srcset="sign-small.png 64w, sign.png 520w" sizes="64px" width="64" alt="" />';
+
   const paint = document.querySelector("canvas").getContext("2d");
   paint.fillStyle = "#fff";
   paint.fillRect(0, 0, 520, 160);

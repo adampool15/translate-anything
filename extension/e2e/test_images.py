@@ -31,6 +31,12 @@ with chrome("pictures.html") as (context, worker, page, base):
         for text in texts:
             expect(overlay).to_contain_text(re.compile(text, re.I), timeout=60000)
 
+    # A reduced copy inside a web component: the large version has to be read, over the image.
+    worker.evaluate(CLICK, ["image", base + "sign-small.png"])
+    expect(overlay).to_contain_text(re.compile("ES:Choose your weapon"), timeout=60000)
+    image_box = page.evaluate("document.querySelector('x-post').shadowRoot.querySelector('img').getBoundingClientRect().top")
+    assert abs(overlay.bounding_box()["y"] - image_box) < 2, "the overlay must sit on the image"
+
     worker.evaluate(CLICK, ["screen", ""])
     expect(page.locator("body ~ [data-traducelo]").last).to_contain_text(
         "Open the treasure chest", timeout=60000

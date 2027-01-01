@@ -17,6 +17,11 @@ async function toDataUrl(url) {
   return `data:${response.headers.get("content-type")};base64,${btoa(binary)}`;
 }
 
+async function bestVersion(tab, src, frameId) {
+  const largest = await chrome.tabs.sendMessage(tab.id, { type: "largest", src }, { frameId });
+  return toDataUrl(largest || src).catch(() => toDataUrl(src));
+}
+
 // Our own boxes must not be read again as part of the page.
 async function captureScreen(tab) {
   await chrome.tabs.sendMessage(tab.id, { type: "clear" }).catch(() => {});
@@ -36,7 +41,7 @@ export async function translateImage(tab, src, frameId = 0) {
   const show = (overlay) =>
     chrome.tabs.sendMessage(tab.id, { type: "overlay", src, ...overlay }, { frameId });
   try {
-    const image = src ? await toDataUrl(src) : await captureScreen(tab);
+    const image = src ? await bestVersion(tab, src, frameId) : await captureScreen(tab);
     await show({ notice: "Leyendo la imagen…" });
     const { width, paragraphs, language } = await readText(image);
     if (!paragraphs.length) {

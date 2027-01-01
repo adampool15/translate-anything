@@ -36,6 +36,12 @@ function splitColumns(words) {
 const medianHeight = (words) =>
   words.map(({ box }) => box.height).sort((a, b) => a - b)[words.length >> 1];
 
+// The edge of a balloon or a frame is read as a mark much taller than the letters.
+function withoutEdges(words) {
+  const tallest = HEADING_RATIO * medianHeight(words);
+  return words.filter(({ text, box }) => /[\p{L}\p{N}]/u.test(text) || box.height <= tallest);
+}
+
 const toLine = (words) => ({
   text: words.map(({ text }) => text).join(" "),
   confidence: words.reduce((sum, word) => sum + word.confidence, 0) / words.length,
@@ -52,6 +58,7 @@ export function readableLines(blocks) {
     .filter((words) => words.length)
     .map((words) => words.map((word) => ({ ...word, box: toBox(word.bbox) })))
     .flatMap(splitColumns)
+    .map(withoutEdges)
     .map(toLine)
     .filter(({ text, confidence }) => confidence >= SHORT_CONFIDENCE || LONG_WORD.test(text));
 }

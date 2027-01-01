@@ -48,6 +48,7 @@
         "src/content/page.js",
         "src/content/layer.js",
         "src/content/bubble.js",
+        "src/content/picture.js",
         "src/content/overlay.js",
         "src/content/main.js"
       ],

@@ -61,3 +61,10 @@ test("drops textures read as loose letters and digits", () => {
   const lines = [line("3 i 3 2 A 3 fous J 4 3 4 a", 0, 0), line("| ~ .", 0, 60), line("318 comments", 0, 99)];
   assert.deepEqual(texts(toParagraphs(lines, "eng")), ["318 comments"]);
 });
+
+test("ignores the edge of a balloon read as a tall mark", () => {
+  const edge = { text: ")", confidence: 90, bbox: { x0: 45, y0: -5, x1: 50, y1: 60 } };
+  assert.deepEqual(readableLines(blocks(word("SWEAR", 0), word("NEVER", 22), edge))[0].box, {
+    x: 0, y: 0, width: 42, height: 10,
+  });
+});

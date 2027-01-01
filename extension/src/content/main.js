@@ -24,12 +24,13 @@
       apply: ({ active }) => (active ? page.start() : (page.stop(), TA.clearOverlay())),
       bubble: (message) => TA.showBubble(message),
       overlay: (message) => TA.showOverlay(message),
+      largest: ({ src }) => TA.largestSource(src),
       clear: () => (TA.clearOverlay(), TA.clearBubble()),
     };
 
     chrome.runtime.onMessage.addListener((message, _, reply) => {
-      handlers[message.type]?.(message);
-      reply(true);
+      const value = handlers[message.type]?.(message);
+      reply(message.type === "largest" ? value : true);
     });
 
     ask({ type: "isActive" }).then((active) => active && page.start(), () => {});

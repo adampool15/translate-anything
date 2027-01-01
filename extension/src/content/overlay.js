@@ -4,7 +4,7 @@
   let layer = null;
 
   function areaOf(src) {
-    const image = src && [...document.images].find((img) => img.currentSrc === src || img.src === src);
+    const image = src && TA.findImage(src);
     if (!image) return { position: "fixed", left: 0, top: 0, width: innerWidth };
     const rect = image.getBoundingClientRect();
     return { position: "absolute", left: rect.left + scrollX, top: rect.top + scrollY, width: rect.width };

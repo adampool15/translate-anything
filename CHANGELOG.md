@@ -4,6 +4,8 @@
 - Corregido: "No encontré texto" en imágenes con letras sobre fotos (memes), cómics pequeños y fondos de color.
 - Cada imagen se lee tres veces (original, letras claras y letras oscuras) y se junta lo mejor.
 - Las columnas ya no se mezclan y se descartan los restos de la foto.
+- Si la página ofrece varias copias de la imagen, se lee la más grande.
+- La traducción se coloca sobre la imagen también en páginas hechas con componentes web.
 - El aviso indica en qué idioma se buscó y dónde cambiarlo.
 
 ## 0.7.0

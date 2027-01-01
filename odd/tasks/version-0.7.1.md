@@ -7,6 +7,9 @@ colores, las letras desaparecen y devuelve cero párrafos.
 
 Corrección: tres pasadas (`ocr-passes.js`) y agrupación por líneas y columnas (`ocr-blocks.js`).
 
+Además se elige la copia más grande del `srcset` y se buscan imágenes dentro de componentes web
+(`content/picture.js`).
+
 Prevención: pruebas unitarias y dos imágenes de regresión (`meme.webp`, `comic.webp`) en
 `e2e/test_images.py`, que fallaban antes del cambio.
 
