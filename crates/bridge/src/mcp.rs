@@ -1,7 +1,7 @@
 //! Model Context Protocol over stdio: one JSON-RPC message per line.
 
 use serde_json::{Value, json};
-use ta_application::Translator;
+use tr_application::Translator;
 
 use crate::translate_with;
 
@@ -45,7 +45,7 @@ pub async fn answer(translator: &Translator, line: &str) -> Option<String> {
         Some("initialize") => Ok(json!({
             "protocolVersion": params["protocolVersion"].as_str().unwrap_or("2025-06-18"),
             "capabilities": {"tools": {}},
-            "serverInfo": {"name": "translate-anything", "version": env!("CARGO_PKG_VERSION")}
+            "serverInfo": {"name": "traducelo", "version": env!("CARGO_PKG_VERSION")}
         })),
         Some("ping") => Ok(json!({})),
         Some("tools/list") => Ok(json!({"tools": [tool()]})),

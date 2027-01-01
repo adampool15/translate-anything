@@ -1,7 +1,7 @@
-use ta_domain::{Language, SourceLanguage, TranslationEngine, TranslationRequest};
-use ta_engines::{GoogleEngine, MyMemoryEngine};
 use tokio::io::{AsyncReadExt, AsyncWriteExt};
 use tokio::net::TcpListener;
+use tr_domain::{Language, SourceLanguage, TranslationEngine, TranslationRequest};
+use tr_engines::{GoogleEngine, MyMemoryEngine};
 
 /// Serves one canned HTTP response and returns the base URL.
 async fn serve(status: &str, body: &str) -> String {

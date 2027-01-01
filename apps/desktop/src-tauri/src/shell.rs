@@ -92,7 +92,7 @@ pub fn setup(app: &mut App) -> Result<(), Box<dyn std::error::Error>> {
     let open = MenuItem::with_id(app, "open", "Abrir", true, None::<&str>)?;
     let quit = MenuItem::with_id(app, "quit", "Salir", true, None::<&str>)?;
     let mut tray = TrayIconBuilder::new()
-        .tooltip(format!("Translate Anything ({SELECTION})"))
+        .tooltip(format!("Tradúcelo ({SELECTION})"))
         .menu(&Menu::with_items(app, &[&open, &quit])?)
         .on_menu_event(|app, event| match event.id().as_ref() {
             "open" => show(app),

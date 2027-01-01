@@ -2,7 +2,7 @@
 
 use std::io::{BufRead, Write};
 
-use ta_bridge::{mcp, online_translator};
+use tr_bridge::{mcp, online_translator};
 
 pub fn serve() {
     let translator = online_translator();

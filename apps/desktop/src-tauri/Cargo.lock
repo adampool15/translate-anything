@@ -4048,44 +4048,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "ta-application"
-version = "0.5.0"
-dependencies = [
- "lru",
- "ta-domain",
- "thiserror 2.0.29",
- "tokio",
-]
-
-[[package]]
-name = "ta-bridge"
-version = "0.5.0"
-dependencies = [
- "serde_json",
- "ta-application",
- "ta-domain",
- "ta-engines",
-]
-
-[[package]]
-name = "ta-domain"
-version = "0.5.0"
-dependencies = [
- "async-trait",
- "thiserror 2.0.29",
-]
-
-[[package]]
-name = "ta-engines"
-version = "0.5.0"
-dependencies = [
- "async-trait",
- "reqwest 0.12.28",
- "serde_json",
- "ta-domain",
-]
-
-[[package]]
 name = "tao"
 version = "0.38.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -4726,6 +4688,44 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "8df9b6e13f2d32c91b9bd719c00d1958837bc7dec474d94952798cc8e69eeec3"
 
 [[package]]
+name = "tr-application"
+version = "0.6.0"
+dependencies = [
+ "lru",
+ "thiserror 2.0.29",
+ "tokio",
+ "tr-domain",
+]
+
+[[package]]
+name = "tr-bridge"
+version = "0.6.0"
+dependencies = [
+ "serde_json",
+ "tr-application",
+ "tr-domain",
+ "tr-engines",
+]
+
+[[package]]
+name = "tr-domain"
+version = "0.6.0"
+dependencies = [
+ "async-trait",
+ "thiserror 2.0.29",
+]
+
+[[package]]
+name = "tr-engines"
+version = "0.6.0"
+dependencies = [
+ "async-trait",
+ "reqwest 0.12.28",
+ "serde_json",
+ "tr-domain",
+]
+
+[[package]]
 name = "tracing"
 version = "0.1.45"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -4754,19 +4754,19 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "35ce68ad442924d0ecb5b35745e9f6c4acff2825ebb76cfccafacef9eed5315f"
 
 [[package]]
-name = "translate-anything"
-version = "0.5.0"
+name = "traducelo"
+version = "0.6.0"
 dependencies = [
  "arboard",
  "base64 0.22.1",
  "enigo",
  "image",
- "ta-application",
- "ta-bridge",
  "tauri",
  "tauri-build",
  "tauri-plugin-global-shortcut",
  "tauri-plugin-single-instance",
+ "tr-application",
+ "tr-bridge",
  "winreg 0.55.0",
  "xcap",
 ]

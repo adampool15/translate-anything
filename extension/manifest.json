@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
-  "name": "Translate Anything",
-  "version": "0.5.0",
+  "name": "Tradúcelo",
+  "version": "0.6.0",
   "description": "Traduce páginas, juegos, selecciones e imágenes sin salir de donde estás.",
   "permissions": [
     "storage",

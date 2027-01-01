@@ -6,8 +6,8 @@ mod link;
 mod screen;
 mod shell;
 
-use ta_application::Translator;
-use ta_bridge::{online_translator, translate_with};
+use tr_application::Translator;
+use tr_bridge::{online_translator, translate_with};
 
 #[tauri::command]
 async fn translate(

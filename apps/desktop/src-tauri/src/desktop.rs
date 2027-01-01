@@ -5,7 +5,7 @@ use std::time::Duration;
 
 use arboard::{Clipboard, ImageData};
 use enigo::{Direction, Enigo, Key, Keyboard, Settings};
-use translate_anything::capture::{Desktop, capture_selection};
+use traducelo::capture::{Desktop, capture_selection};
 
 pub enum Saved {
     Text(String),

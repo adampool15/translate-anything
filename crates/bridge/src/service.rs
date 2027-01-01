@@ -2,9 +2,9 @@
 
 use std::sync::Arc;
 
-use ta_application::{EngineSlot, Policy, SystemClock, TokenBucket, TranslateError, Translator};
-use ta_domain::{Language, SourceLanguage, TranslationRequest};
-use ta_engines::{GoogleEngine, MyMemoryEngine};
+use tr_application::{EngineSlot, Policy, SystemClock, TokenBucket, TranslateError, Translator};
+use tr_domain::{Language, SourceLanguage, TranslationRequest};
+use tr_engines::{GoogleEngine, MyMemoryEngine};
 
 pub fn online_translator() -> Translator {
     let bucket = |capacity, rate| TokenBucket::new(capacity, rate, Arc::new(SystemClock));
@@ -24,9 +24,9 @@ pub async fn translate_with(
     let request =
         TranslationRequest::new(text, SourceLanguage::Auto, target).map_err(
             |error| match error {
-                ta_domain::DomainError::EmptyText => "No hay texto para traducir.",
-                ta_domain::DomainError::TextTooLong => "El texto supera los 5000 caracteres.",
-                ta_domain::DomainError::InvalidLanguage => "Idioma no válido.",
+                tr_domain::DomainError::EmptyText => "No hay texto para traducir.",
+                tr_domain::DomainError::TextTooLong => "El texto supera los 5000 caracteres.",
+                tr_domain::DomainError::InvalidLanguage => "Idioma no válido.",
             },
         )?;
     match translator.translate(&request, Policy::AllowCloud).await {

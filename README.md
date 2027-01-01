@@ -2,22 +2,22 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/marca/logo-oscuro.svg">
-  <img src="docs/marca/logo-claro.svg" width="420" alt="Translate Anything">
+  <img src="docs/marca/logo-claro.svg" width="420" alt="Tradúcelo">
 </picture>
 
 **Traduce lo que estás viendo, sin salir de donde estás.**<br>
 Extensión para Brave, Chrome y Edge, y aplicación de escritorio. Sin anuncios, sin cuentas y sin telemetría.
 
-[![Descargar para Windows](https://img.shields.io/badge/Descargar-Windows-4F46E5?style=for-the-badge)](https://github.com/adampool15/translate-anything/releases/latest/download/TranslateAnything-Windows.exe)
-[![Descargar la extensión](https://img.shields.io/badge/Descargar-Extensión-111318?style=for-the-badge&logo=googlechrome&logoColor=white)](https://github.com/adampool15/translate-anything/releases/latest/download/TranslateAnything-Extension.zip)
+[![Descargar para Windows](https://img.shields.io/badge/Descargar-Windows-F59E0B?style=for-the-badge)](https://github.com/adampool15/traducelo/releases/latest/download/Traducelo-Windows.exe)
+[![Descargar la extensión](https://img.shields.io/badge/Descargar-Extensión-111318?style=for-the-badge&logo=googlechrome&logoColor=white)](https://github.com/adampool15/traducelo/releases/latest/download/Traducelo-Extension.zip)
 
-[macOS (experimental)](https://github.com/adampool15/translate-anything/releases/latest/download/TranslateAnything-macOS.dmg) ·
-[Linux AppImage (experimental)](https://github.com/adampool15/translate-anything/releases/latest/download/TranslateAnything-Linux.AppImage) ·
-[.deb](https://github.com/adampool15/translate-anything/releases/latest/download/TranslateAnything-Linux.deb) ·
-[Todas las versiones](https://github.com/adampool15/translate-anything/releases)
+[macOS (experimental)](https://github.com/adampool15/traducelo/releases/latest/download/Traducelo-macOS.dmg) ·
+[Linux AppImage (experimental)](https://github.com/adampool15/traducelo/releases/latest/download/Traducelo-Linux.AppImage) ·
+[.deb](https://github.com/adampool15/traducelo/releases/latest/download/Traducelo-Linux.deb) ·
+[Todas las versiones](https://github.com/adampool15/traducelo/releases)
 
-[![Versión](https://img.shields.io/github/v/release/adampool15/translate-anything?label=versión&color=4F46E5)](CHANGELOG.md)
-[![Compilación](https://github.com/adampool15/translate-anything/actions/workflows/ci.yml/badge.svg)](https://github.com/adampool15/translate-anything/actions/workflows/ci.yml)
+[![Versión](https://img.shields.io/github/v/release/adampool15/traducelo?label=versión&color=F59E0B)](CHANGELOG.md)
+[![Compilación](https://github.com/adampool15/traducelo/actions/workflows/ci.yml/badge.svg)](https://github.com/adampool15/traducelo/actions/workflows/ci.yml)
 ![Licencia](https://img.shields.io/badge/licencia-GPL--3.0-22c55e)
 
 [Instalación](#instalación) · [Qué hace](#qué-hace) · [Agentes de IA](docs/MCP.md) · [Privacidad](#privacidad) · [Cambios](CHANGELOG.md)
@@ -29,6 +29,9 @@ Extensión para Brave, Chrome y Edge, y aplicación de escritorio. Sin anuncios,
 | <img src="docs/img/antes.png" width="420" alt="Página de demostración en inglés"> | <img src="docs/img/despues.png" width="420" alt="La misma página en español"> |
 
 ## Qué hace
+
+Traduce **texto**: el de páginas web, el que seleccionas y el que lee dentro de imágenes o capturas.
+**No traduce video, audio, voz en vivo ni documentos** (PDF, Word). Tampoco subtítulos incrustados en un video.
 
 | | Extensión | Aplicación |
 |---|:---:|:---:|
@@ -63,7 +66,7 @@ Las capturas usan contenido de demostración.
 4. Recarga la página, pulsa el icono y marca **Traducir esta pestaña**.
 
 ### Aplicación en Windows
-1. Ejecuta `TranslateAnything-Windows.exe`. No está firmado: si Windows avisa, pulsa **Más información** y **Ejecutar de todas formas**.
+1. Ejecuta `Traducelo-Windows.exe`. No está firmado: si Windows avisa, pulsa **Más información** y **Ejecutar de todas formas**.
 2. Usa los atajos:
 
 | Atajo | Dónde | Acción |
@@ -91,7 +94,8 @@ Se compilan automáticamente y **nadie los ha probado en un equipo real**. En Ma
 - El OCR falla con letras decorativas, texto muy pequeño o fondos recargados.
 - La lectura de pantalla de la aplicación muestra la traducción sobre una copia, no sobre el programa original.
 - `Ctrl+Alt+T` envía `Ctrl+C`: en una terminal puede interrumpir lo que esté corriendo.
-- No hay versión para Android.
+- No traduce video, audio ni documentos.
+- Los idiomas de destino son los diez de la lista. No hay versión para Android.
 
 ## Comprobar la descarga
 
@@ -106,7 +110,7 @@ Cada versión incluye `SHA256SUMS.txt` con la huella de los archivos.
     cd ../apps/desktop && npm run prepare-ui && python3 e2e/test_ui.py
     cd src-tauri && cargo test
 
-[Especificación](docs/superpowers/specs/2026-12-31-translate-anything-design.md) · [Plan](docs/PLAN.md) · [Recursos](docs/RECURSOS.md) · [Avisos de terceros](NOTICE) · [Seguridad](SECURITY.md)
+[Especificación](docs/superpowers/specs/2026-12-31-traducelo-design.md) · [Plan](docs/PLAN.md) · [Recursos](docs/RECURSOS.md) · [Avisos de terceros](NOTICE) · [Seguridad](SECURITY.md) · [Paleta](docs/marca/PALETA.md)
 
 ## Créditos
 

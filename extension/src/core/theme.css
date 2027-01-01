@@ -1,12 +1,14 @@
 /* Colours shared by the popup and the app. `data-theme` forces light or dark. */
 :root {
   color-scheme: light dark;
-  --bg: light-dark(#f7f7fb, #0f1117);
-  --card: light-dark(#ffffff, #181b24);
-  --text: light-dark(#111318, #f4f5f9);
-  --muted: light-dark(#666b7d, #9ba0b3);
-  --line: light-dark(#e6e7ef, #2a2e3b);
-  --accent: #4f46e5;
+  --bg: light-dark(#faf8f5, #12110f);
+  --card: light-dark(#ffffff, #1b1a17);
+  --text: light-dark(#111318, #f6f4ef);
+  --muted: light-dark(#6e685c, #a8a295);
+  --line: light-dark(#eae6df, #302d27);
+  --accent: #f59e0b;
+  --on-accent: #111318;
+  --accent-ink: light-dark(#b45309, #fbbf24);
 }
 :root[data-theme="light"] { color-scheme: light; }
 :root[data-theme="dark"] { color-scheme: dark; }

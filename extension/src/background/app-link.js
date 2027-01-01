@@ -1,7 +1,7 @@
 // Hands a selection to the desktop app through Chrome native messaging.
 import { ensureInjected } from "./tabs.js";
 
-const HOST = "io.github.adampool15.translateanything";
+const HOST = "io.github.adampool15.traducelo";
 
 export async function sendToApp(tab, text, frameId = 0) {
   try {

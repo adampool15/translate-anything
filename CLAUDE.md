@@ -1,6 +1,6 @@
-# Translate Anything
+# Tradúcelo
 
-Especificación: `docs/superpowers/specs/2026-12-31-translate-anything-design.md`. Ante un conflicto, manda ella.
+Especificación: `docs/superpowers/specs/2026-12-31-traducelo-design.md`. Ante un conflicto, manda ella.
 
 ## Comandos
 - `cargo test --workspace`

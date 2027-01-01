@@ -1,6 +1,6 @@
 {
-  "name": "translate-anything-extension",
-  "version": "0.5.0",
+  "name": "traducelo-extension",
+  "version": "0.6.0",
   "private": true,
   "type": "module",
   "license": "GPL-3.0-or-later",

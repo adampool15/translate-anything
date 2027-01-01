@@ -1,5 +1,5 @@
 use async_trait::async_trait;
-use ta_domain::{EngineError, Locality, Translation, TranslationEngine, TranslationRequest};
+use tr_domain::{EngineError, Locality, Translation, TranslationEngine, TranslationRequest};
 
 use crate::http;
 

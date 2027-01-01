@@ -1,4 +1,4 @@
-# Recursos libres para Translate Anything
+# Recursos libres para Tradúcelo
 
 Revisados en diciembre de 2026. Antes de integrar uno hay que confirmar su licencia en el origen.
 

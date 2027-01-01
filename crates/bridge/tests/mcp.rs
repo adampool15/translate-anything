@@ -2,7 +2,7 @@ mod support;
 
 use serde_json::{Value, json};
 use support::translator;
-use ta_bridge::mcp;
+use tr_bridge::mcp;
 
 async fn ask(request: Value) -> Option<Value> {
     let reply = mcp::answer(&translator(true), &request.to_string()).await;

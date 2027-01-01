@@ -833,48 +833,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "ta-application"
-version = "0.5.0"
-dependencies = [
- "async-trait",
- "lru",
- "ta-domain",
- "thiserror",
- "tokio",
-]
-
-[[package]]
-name = "ta-bridge"
-version = "0.5.0"
-dependencies = [
- "async-trait",
- "serde_json",
- "ta-application",
- "ta-domain",
- "ta-engines",
- "tokio",
-]
-
-[[package]]
-name = "ta-domain"
-version = "0.5.0"
-dependencies = [
- "async-trait",
- "thiserror",
-]
-
-[[package]]
-name = "ta-engines"
-version = "0.5.0"
-dependencies = [
- "async-trait",
- "reqwest",
- "serde_json",
- "ta-domain",
- "tokio",
-]
-
-[[package]]
 name = "thiserror"
 version = "2.0.29"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -991,6 +949,48 @@ name = "tower-service"
 version = "0.3.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "8df9b6e13f2d32c91b9bd719c00d1958837bc7dec474d94952798cc8e69eeec3"
+
+[[package]]
+name = "tr-application"
+version = "0.6.0"
+dependencies = [
+ "async-trait",
+ "lru",
+ "thiserror",
+ "tokio",
+ "tr-domain",
+]
+
+[[package]]
+name = "tr-bridge"
+version = "0.6.0"
+dependencies = [
+ "async-trait",
+ "serde_json",
+ "tokio",
+ "tr-application",
+ "tr-domain",
+ "tr-engines",
+]
+
+[[package]]
+name = "tr-domain"
+version = "0.6.0"
+dependencies = [
+ "async-trait",
+ "thiserror",
+]
+
+[[package]]
+name = "tr-engines"
+version = "0.6.0"
+dependencies = [
+ "async-trait",
+ "reqwest",
+ "serde_json",
+ "tokio",
+ "tr-domain",
+]
 
 [[package]]
 name = "tracing"

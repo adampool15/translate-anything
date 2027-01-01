@@ -1,6 +1,6 @@
 use std::time::Duration;
 
-use translate_anything::capture::{Desktop, capture_selection};
+use traducelo::capture::{Desktop, capture_selection};
 
 #[derive(Default)]
 struct Fake {

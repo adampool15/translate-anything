@@ -1,7 +1,7 @@
 mod support;
 
 use support::translator;
-use ta_bridge::translate_with;
+use tr_bridge::translate_with;
 
 #[tokio::test]
 async fn translates_into_the_chosen_language() {

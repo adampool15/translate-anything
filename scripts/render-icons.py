@@ -10,7 +10,8 @@ ROOT = Path(__file__).resolve().parents[1]
 BRAND = ROOT / "docs" / "marca"
 SVG = (ROOT / "assets" / "icon.svg").read_text()
 FONT = "/usr/share/fonts/opentype/inter/InterDisplay-SemiBold.otf"
-NAME = "translate anything"
+NAME = "tradúcelo"
+AMBER = "#F59E0B"
 
 
 def wordmark(ink):
@@ -22,7 +23,11 @@ def wordmark(ink):
         name = cmap[ord(char)]
         pen = SVGPathPen(glyphs)
         glyphs[name].draw(pen)
-        paths.append(f'<path transform="translate({x} 0)" d="{pen.getCommands()}"/>')
+        shape = f'<path transform="translate({x} 0)" d="{pen.getCommands()}"'
+        if char == "ú":  # the accent mark carries the brand colour
+            paths.append(f'{shape} clip-path="url(#letra)"/>{shape} clip-path="url(#tilde)" fill="{AMBER}"/>')
+        else:
+            paths.append(f"{shape}/>")
         x += glyphs[name].width - 20
     unit = font["head"].unitsPerEm
     scale = 250 / unit
@@ -30,7 +35,8 @@ def wordmark(ink):
     icon = SVG[SVG.index(">") + 1 : SVG.rindex("</svg>")]
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} 512" role="img" '
-        f'aria-label="{NAME}">{icon}<g transform="translate(620 340) scale({scale} {-scale})" '
+        f'aria-label="{NAME}"><clipPath id="letra"><rect x="-200" y="-500" width="1600" height="1650"/></clipPath>'
+        f'<clipPath id="tilde"><rect x="-200" y="1150" width="1600" height="900"/></clipPath>{icon}<g transform="translate(620 340) scale({scale} {-scale})" '
         f'fill="{ink}">{"".join(paths)}</g></svg>\n'
     )
 

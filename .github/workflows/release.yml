@@ -14,12 +14,12 @@ jobs:
         working-directory: extension
       - run: |
           cp ../LICENSE ../NOTICE .
-          zip -qr ../TranslateAnything-Extension.zip manifest.json icons src vendor LICENSE NOTICE
+          zip -qr ../Traducelo-Extension.zip manifest.json icons src vendor LICENSE NOTICE
         working-directory: extension
       - uses: actions/upload-artifact@v4
         with:
           name: extension
-          path: TranslateAnything-Extension.zip
+          path: Traducelo-Extension.zip
 
   app:
     strategy:
@@ -49,10 +49,10 @@ jobs:
         working-directory: apps/desktop
       - run: |
           mkdir out && cd apps/desktop/src-tauri/target/release/bundle
-          for f in nsis/*.exe; do [ -f "$f" ] && cp "$f" "$GITHUB_WORKSPACE/out/TranslateAnything-Windows.exe"; done
-          for f in dmg/*.dmg; do [ -f "$f" ] && cp "$f" "$GITHUB_WORKSPACE/out/TranslateAnything-macOS.dmg"; done
-          for f in appimage/*.AppImage; do [ -f "$f" ] && cp "$f" "$GITHUB_WORKSPACE/out/TranslateAnything-Linux.AppImage"; done
-          for f in deb/*.deb; do [ -f "$f" ] && cp "$f" "$GITHUB_WORKSPACE/out/TranslateAnything-Linux.deb"; done
+          for f in nsis/*.exe; do [ -f "$f" ] && cp "$f" "$GITHUB_WORKSPACE/out/Traducelo-Windows.exe"; done
+          for f in dmg/*.dmg; do [ -f "$f" ] && cp "$f" "$GITHUB_WORKSPACE/out/Traducelo-macOS.dmg"; done
+          for f in appimage/*.AppImage; do [ -f "$f" ] && cp "$f" "$GITHUB_WORKSPACE/out/Traducelo-Linux.AppImage"; done
+          for f in deb/*.deb; do [ -f "$f" ] && cp "$f" "$GITHUB_WORKSPACE/out/Traducelo-Linux.deb"; done
           ls "$GITHUB_WORKSPACE/out"
       - uses: actions/upload-artifact@v4
         with:
@@ -75,10 +75,10 @@ jobs:
           path: out
           merge-multiple: true
       - run: |
-          test -f out/TranslateAnything-Windows.exe
-          (cd out && sha256sum TranslateAnything-* > SHA256SUMS.txt)
+          test -f out/Traducelo-Windows.exe
+          (cd out && sha256sum Traducelo-* > SHA256SUMS.txt)
           tag="v$(jq -r .version extension/manifest.json)"
           if ! gh release view "$tag" >/dev/null 2>&1; then
             awk -v v="${tag#v}" '$0 ~ "^## "v {on=1; next} /^## / {on=0} on' CHANGELOG.md > notes.md
-            gh release create "$tag" out/* --target "$GITHUB_SHA" --title "Translate Anything $tag" --notes-file notes.md
+            gh release create "$tag" out/* --target "$GITHUB_SHA" --title "Tradúcelo $tag" --notes-file notes.md
           fi

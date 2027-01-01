@@ -1,4 +1,4 @@
-# Translate Anything: especificación y blueprint
+# Tradúcelo: especificación y blueprint
 
 Nombre de trabajo. Traduce donde estás, sin llevarte a otra página.
 

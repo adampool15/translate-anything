@@ -11,7 +11,7 @@ CLICK = """async ([menuItemId, srcUrl]) => {
 }"""
 
 with chrome("pictures.html") as (context, worker, page, base):
-    overlay = page.locator("[data-translate-anything]").last
+    overlay = page.locator("[data-traducelo]").last
     page.wait_for_timeout(1000)
 
     worker.evaluate(CLICK, ["selection", ""])
@@ -23,7 +23,7 @@ with chrome("pictures.html") as (context, worker, page, base):
     page.screenshot(path="/tmp/page-image.png")
 
     worker.evaluate(CLICK, ["screen", ""])
-    expect(page.locator("body ~ [data-translate-anything]").last).to_contain_text(
+    expect(page.locator("body ~ [data-traducelo]").last).to_contain_text(
         "Open the treasure chest", timeout=60000
     )
     page.screenshot(path="/tmp/page-screen.png")

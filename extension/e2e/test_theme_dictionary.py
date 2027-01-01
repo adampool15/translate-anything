@@ -17,7 +17,7 @@ with chrome() as (context, worker, page, base):
       chrome.contextMenus.onClicked.dispatch(
         { menuItemId: "selection", frameId: 0, selectionText: "doors" }, tab);
     }""")
-    bubble = page.locator("[data-translate-anything]").last
+    bubble = page.locator("[data-traducelo]").last
     expect(bubble).to_contain_text("door: (sust.) puerta")
     page.screenshot(path="/tmp/bubble.png")
 print("E2E theme and dictionary OK")

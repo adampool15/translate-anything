@@ -1,12 +1,12 @@
 [package]
-name = "ta-engines"
+name = "tr-engines"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
 
 [dependencies]
 async-trait.workspace = true
-ta-domain = { path = "../domain" }
+tr-domain = { path = "../domain" }
 reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
 serde_json = "1"
 

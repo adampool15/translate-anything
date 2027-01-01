@@ -1,4 +1,4 @@
-use ta_bridge::native;
+use tr_bridge::native;
 
 fn frame(body: &str) -> Vec<u8> {
     let mut bytes = (body.len() as u32).to_ne_bytes().to_vec();

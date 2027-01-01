@@ -1,7 +1,7 @@
 use std::time::Duration;
 
 use serde_json::Value;
-use ta_domain::{EngineError, Translation};
+use tr_domain::{EngineError, Translation};
 
 pub(crate) fn client() -> reqwest::Client {
     reqwest::Client::builder()

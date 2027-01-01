@@ -4,7 +4,7 @@
 Traducir texto seleccionado en cualquier programa de Windows con `Ctrl+Alt+T`, o escribirlo en la ventana.
 
 ## Alcance
-- Tauri 2 sobre `ta-engines` y `ta-application`. Bandeja, una sola instancia, leer en voz alta.
+- Tauri 2 sobre `tr-engines` y `tr-application`. Bandeja, una sola instancia, leer en voz alta.
 - Motor local de respaldo compartido con la extensión (inglés a español).
 - Portapapeles (texto o imagen) restaurado después de capturar.
 - Fuera: OCR de pantalla, diccionario, MCP y conexión con la extensión.

@@ -26,7 +26,7 @@
       if (TA.isTranslatable(root)) onText(root);
       return;
     }
-    if (root.shadowRoot && !root.dataset.translateAnything) {
+    if (root.shadowRoot && !root.dataset.traducelo) {
       onShadow(root.shadowRoot);
       TA.walk(root.shadowRoot, onText, onShadow);
     }

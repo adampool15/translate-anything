@@ -3,7 +3,7 @@ use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 use std::time::Duration;
 
 use lru::LruCache;
-use ta_domain::{Locality, SourceLanguage, Translation, TranslationEngine, TranslationRequest};
+use tr_domain::{Locality, SourceLanguage, Translation, TranslationEngine, TranslationRequest};
 
 use crate::TokenBucket;
 use crate::single_flight::SingleFlight;

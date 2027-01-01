@@ -3,7 +3,7 @@
 use std::io::Write;
 use std::process::Command;
 
-use ta_bridge::native;
+use tr_bridge::native;
 
 /// The browser runs this: forward the text to the window and answer.
 pub fn run_host(caller: &str) {

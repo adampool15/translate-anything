@@ -1,5 +1,10 @@
 # Cambios
 
+## 0.6.0
+- Nuevo nombre: **Tradúcelo** (antes Translate Anything), porque no traduce video, audio ni documentos.
+- Icono, logo y color nuevos: ámbar, para distinguirlo de Descárgalo.
+- La aplicación de Windows se instala aparte de la anterior: desinstala "Translate Anything".
+
 ## 0.5.0
 - Logo y favicon nuevos, minimalistas.
 - Tema claro, oscuro o del sistema.

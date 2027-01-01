@@ -1,8 +1,8 @@
 use std::sync::Arc;
 
 use async_trait::async_trait;
-use ta_application::{EngineSlot, SystemClock, TokenBucket, Translator};
-use ta_domain::{EngineError, Locality, Translation, TranslationEngine, TranslationRequest};
+use tr_application::{EngineSlot, SystemClock, TokenBucket, Translator};
+use tr_domain::{EngineError, Locality, Translation, TranslationEngine, TranslationRequest};
 
 struct Upper(bool);
 

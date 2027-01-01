@@ -5,8 +5,8 @@ use std::sync::atomic::{AtomicUsize, Ordering};
 use std::time::{Duration, Instant};
 
 use async_trait::async_trait;
-use ta_application::Clock;
-use ta_domain::{
+use tr_application::Clock;
+use tr_domain::{
     EngineError, Language, Locality, SourceLanguage, Translation, TranslationEngine,
     TranslationRequest,
 };

@@ -4,7 +4,7 @@
 
   TA.createLayer = (style) => {
     const host = document.createElement("div");
-    host.dataset.translateAnything = "";
+    host.dataset.traducelo = "";
     host.className = "notranslate";
     host.style.cssText = `all: initial; z-index: 2147483647; ${style}`;
     const root = host.attachShadow({ mode: "open" });

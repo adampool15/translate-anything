@@ -3,9 +3,9 @@
 use std::io::Read;
 
 use serde_json::{Value, json};
-use ta_domain::MAX_TEXT_CHARS;
+use tr_domain::MAX_TEXT_CHARS;
 
-pub const HOST_NAME: &str = "io.github.adampool15.translateanything";
+pub const HOST_NAME: &str = "io.github.adampool15.traducelo";
 /// Derived from the `key` in the extension's manifest.
 pub const EXTENSION_ID: &str = "mjfodabnobkjdkmgklakakbiaipbkfko";
 
@@ -23,7 +23,7 @@ pub fn allowed(caller: &str) -> bool {
 pub fn manifest(program: &str) -> Value {
     json!({
         "name": HOST_NAME,
-        "description": "Translate Anything",
+        "description": "Tradúcelo",
         "path": program,
         "type": "stdio",
         "allowed_origins": [origin()]

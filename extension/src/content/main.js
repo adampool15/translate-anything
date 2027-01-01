@@ -15,7 +15,7 @@
       try {
         return await ask({ type: "translate", texts });
       } catch (error) {
-        console.warn("Translate Anything:", error.message); // Never log page text.
+        console.warn("Tradúcelo:", error.message); // Never log page text.
         return [];
       }
     });
