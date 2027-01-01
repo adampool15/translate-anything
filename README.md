@@ -8,7 +8,7 @@
 **Traduce lo que estás viendo, sin salir de donde estás.**<br>
 Extensión para Brave, Chrome y Edge, y aplicación de escritorio. Sin anuncios, sin cuentas y sin telemetría.
 
-[![Descargar para Windows](https://img.shields.io/badge/Descargar-Windows-F59E0B?style=for-the-badge)](https://github.com/adampool15/traducelo/releases/latest/download/Traducelo-Windows.exe)
+[![Descargar para Windows](https://img.shields.io/badge/Descargar-Windows-0F766E?style=for-the-badge)](https://github.com/adampool15/traducelo/releases/latest/download/Traducelo-Windows.exe)
 [![Descargar la extensión](https://img.shields.io/badge/Descargar-Extensión-111318?style=for-the-badge&logo=googlechrome&logoColor=white)](https://github.com/adampool15/traducelo/releases/latest/download/Traducelo-Extension.zip)
 
 [macOS (experimental)](https://github.com/adampool15/traducelo/releases/latest/download/Traducelo-macOS.dmg) ·
@@ -16,11 +16,11 @@ Extensión para Brave, Chrome y Edge, y aplicación de escritorio. Sin anuncios,
 [.deb](https://github.com/adampool15/traducelo/releases/latest/download/Traducelo-Linux.deb) ·
 [Todas las versiones](https://github.com/adampool15/traducelo/releases)
 
-[![Versión](https://img.shields.io/github/v/release/adampool15/traducelo?label=versión&color=F59E0B)](CHANGELOG.md)
+[![Versión](https://img.shields.io/github/v/release/adampool15/traducelo?label=versión&color=0F766E)](CHANGELOG.md)
 [![Compilación](https://github.com/adampool15/traducelo/actions/workflows/ci.yml/badge.svg)](https://github.com/adampool15/traducelo/actions/workflows/ci.yml)
 ![Licencia](https://img.shields.io/badge/licencia-GPL--3.0-22c55e)
 
-[Instalación](#instalación) · [Qué hace](#qué-hace) · [Agentes de IA](docs/MCP.md) · [Privacidad](#privacidad) · [Cambios](CHANGELOG.md)
+[Instalación](#instalación) · [Qué hace](#qué-hace) · [Documentación](#documentación) · [Agentes de IA](docs/MCP.md) · [Privacidad](#privacidad) · [Cambios](CHANGELOG.md)
 
 </div>
 
@@ -81,6 +81,26 @@ Al cerrar la ventana queda en la bandeja. Abre la aplicación una vez para que e
 ### macOS y Linux (experimental)
 Se compilan automáticamente y **nadie los ha probado en un equipo real**. En Mac, abre la app con clic derecho y **Abrir**, y concede los permisos de Accesibilidad y Grabación de pantalla. El enlace con la extensión solo funciona en Windows.
 
+## Cómo funciona
+
+```mermaid
+flowchart LR
+  T[Texto, selección o imagen] -->|OCR si es imagen| M{Motor}
+  M -->|automático| G[Google, luego MyMemory]
+  M -->|sin conexión o fallo| L[Modelo local]
+  G --> R[Traducción en el mismo sitio]
+  L --> R
+```
+
+## Documentación
+| Documento | Contenido |
+|---|---|
+| [Arquitectura](docs/ARQUITECTURA.md) | Componentes y procesos |
+| [Modelo de datos](docs/MODELO-DE-DATOS.md) | Diagrama entidad-relación |
+| [Proceso](docs/PROCESO.md) | SDD, ODD, TDD y publicación |
+| [Referencias](docs/REFERENCIAS.md) | Proyectos, modelos y licencias |
+| [Marca](docs/marca/PALETA.md) | Logo, colores y 60-30-10 |
+
 ## Privacidad
 
 - En modo automático el texto se envía a Google Translate (punto no oficial) o a MyMemory.
@@ -110,7 +130,7 @@ Cada versión incluye `SHA256SUMS.txt` con la huella de los archivos.
     cd ../apps/desktop && npm run prepare-ui && python3 e2e/test_ui.py
     cd src-tauri && cargo test
 
-[Especificación](docs/superpowers/specs/2026-12-31-traducelo-design.md) · [Plan](docs/PLAN.md) · [Recursos](docs/RECURSOS.md) · [Avisos de terceros](NOTICE) · [Seguridad](SECURITY.md) · [Paleta](docs/marca/PALETA.md)
+[Especificación](docs/superpowers/specs/2026-12-31-traducelo-design.md) · [Plan](docs/PLAN.md) · [Recursos](docs/RECURSOS.md) · [Avisos de terceros](NOTICE) · [Seguridad](SECURITY.md)
 
 ## Créditos
 

@@ -29,12 +29,12 @@
     const card = TA.element(
       "div",
       "width:300px; max-height:240px; overflow:auto; padding:14px; border-radius:16px;" +
-        "background:#1b1a17f7; color:#f6f4ef; font:14px/1.5 system-ui; border:1px solid #f59e0b80;" +
+        "background:#0b2b28f7; color:#f0fdfa; font:14px/1.5 system-ui; border:1px solid #5eead480;" +
         "box-shadow:0 12px 32px #0007;",
     );
     const close = TA.element(
       "button",
-      "float:right; border:0; background:none; color:#a8a295; cursor:pointer; font-size:14px;",
+      "float:right; border:0; background:none; color:#9cc5be; cursor:pointer; font-size:14px;",
       "✕",
     );
     close.addEventListener("click", () => host.remove());
@@ -45,7 +45,7 @@
       TA.element(
         "div",
         `display:${meanings ? "block" : "none"}; margin-top:8px; padding-top:8px;` +
-          "border-top:1px solid #ffffff26; color:#d6d1c4; font:13px/1.5 system-ui;",
+          "border-top:1px solid #ffffff26; color:#cfe9e4; font:13px/1.5 system-ui;",
         meanings,
       ),
       speaker("🔊 Traducción", result, target),

@@ -16,7 +16,7 @@
       "div",
       `position:absolute; left:${box.x * scale}px; top:${box.y * scale}px;` +
         `width:${box.width * scale}px; min-height:${box.height * scale}px;` +
-        `background:#1b1a17f2; color:#fff; font:600 ${size}px/1.25 system-ui;` +
+        `background:#0b2b28f2; color:#fff; font:600 ${size}px/1.25 system-ui;` +
         "border-radius:8px; padding:2px 6px; box-shadow:0 2px 10px #0006;",
       box.text,
     );
@@ -34,7 +34,7 @@
     host.addEventListener("click", () => host.remove());
     if (notice) {
       const style =
-        "margin:12px; padding:10px 14px; border-radius:12px; background:#1b1a17; color:#fff;" +
+        "margin:12px; padding:10px 14px; border-radius:12px; background:#0b2b28; color:#fff;" +
         "font:600 14px system-ui; box-shadow:0 8px 24px #0006;";
       root.append(TA.element("div", style, notice));
     } else {

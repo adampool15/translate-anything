@@ -1,5 +1,10 @@
 # Cambios
 
+## 0.7.0
+- Icono nuevo (globo de diálogo con una T), paleta verde agua y logo con Plus Jakarta Sans.
+- Documentación de arquitectura, modelo de datos, proceso y referencias.
+- Se instala encima de la 0.6.0. En la extensión, reemplaza los archivos y pulsa recargar.
+
 ## 0.6.0
 - Nuevo nombre: **Tradúcelo** (antes Translate Anything), porque no traduce video, audio ni documentos.
 - Icono, logo y color nuevos: ámbar, para distinguirlo de Descárgalo.

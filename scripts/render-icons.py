@@ -9,10 +9,8 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parents[1]
 BRAND = ROOT / "docs" / "marca"
 SVG = (ROOT / "assets" / "icon.svg").read_text()
-FONT = "/usr/share/fonts/opentype/inter/InterDisplay-SemiBold.otf"
+FONT = ROOT / "assets" / "fonts" / "plus-jakarta-sans-latin-700-normal.woff2"
 NAME = "tradúcelo"
-AMBER = "#F59E0B"
-
 
 def wordmark(ink):
     """Letters become outlines so the logo looks the same without the font installed."""
@@ -23,26 +21,21 @@ def wordmark(ink):
         name = cmap[ord(char)]
         pen = SVGPathPen(glyphs)
         glyphs[name].draw(pen)
-        shape = f'<path transform="translate({x} 0)" d="{pen.getCommands()}"'
-        if char == "ú":  # the accent mark carries the brand colour
-            paths.append(f'{shape} clip-path="url(#letra)"/>{shape} clip-path="url(#tilde)" fill="{AMBER}"/>')
-        else:
-            paths.append(f"{shape}/>")
-        x += glyphs[name].width - 20
+        paths.append(f'<path transform="translate({x} 0)" d="{pen.getCommands()}"/>')
+        x += glyphs[name].width - 10
     unit = font["head"].unitsPerEm
     scale = 250 / unit
     width = 620 + round(x * scale)
     icon = SVG[SVG.index(">") + 1 : SVG.rindex("</svg>")]
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} 512" role="img" '
-        f'aria-label="{NAME}"><clipPath id="letra"><rect x="-200" y="-500" width="1600" height="1650"/></clipPath>'
-        f'<clipPath id="tilde"><rect x="-200" y="1150" width="1600" height="900"/></clipPath>{icon}<g transform="translate(620 340) scale({scale} {-scale})" '
+        f'aria-label="{NAME}">{icon}<g transform="translate(620 340) scale({scale} {-scale})" '
         f'fill="{ink}">{"".join(paths)}</g></svg>\n'
     )
 
 
 BRAND.mkdir(parents=True, exist_ok=True)
-for theme, ink in (("claro", "#111318"), ("oscuro", "#F4F5F9")):
+for theme, ink in (("claro", "#134E4A"), ("oscuro", "#F0FDFA")):
     (BRAND / f"logo-{theme}.svg").write_text(wordmark(ink))
 (BRAND / "icono.svg").write_text(SVG)
 

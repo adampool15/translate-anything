@@ -16,7 +16,7 @@ textarea { resize: none; }
 output { display: block; font-size: 15px; }
 button { border: 0; border-radius: 12px; padding: 11px; cursor: pointer; color: var(--on-accent);
   font: 600 14px/1 inherit; background: var(--accent); }
-button small { color: #111318b3; font-weight: 400; margin-left: 6px; }
+button small { color: #ffffffcc; font-weight: 400; margin-left: 6px; }
 button.quiet { background: var(--card); color: inherit; border: 1px solid var(--line); padding: 8px 14px; }
 button:hover { filter: brightness(1.08); }
 :focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 2px; }
@@ -29,5 +29,5 @@ button:hover { filter: brightness(1.08); }
 body.reading > textarea, body.reading > #translate, body.reading > output, body.reading > #meanings { display: none; }
 #picture { position: relative; }
 #picture img { width: 100%; display: block; border-radius: 12px; }
-#picture div { position: absolute; background: #1b1a17f2; color: #fff; border-radius: 4px;
+#picture div { position: absolute; background: #0b2b28f2; color: #fff; border-radius: 4px;
   padding: 0 4px; font: 600 11px/1.25 system-ui; }
